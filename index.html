@@ -1,246 +1,115 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>App开发提示词库</title>
-<meta name="description" content="原创App开发提示词库：需求、UI、前端、后端、调试、测试、部署全流程模板，填变量一键复制，可组合成完整开发提示词包。">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f8ff;color:#16233a}
-header{background:linear-gradient(135deg,#1677ff,#0958d9);color:#fff;padding:28px 18px 22px}
-header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.9;font-size:14px;line-height:1.6}
-main{max-width:1080px;margin:0 auto;padding:16px 14px 90px}
-.panel{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(22,119,255,.08)}
-.panel h2{margin:0 0 10px;font-size:17px}
-.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.vars label{font-size:13px;color:#5b6b82;display:block}
-.vars input{width:100%;margin-top:4px;padding:10px;border:1px solid #dbe6f5;border-radius:10px;font-size:15px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#search{flex:1;min-width:180px;padding:11px 14px;border:1px solid #dbe6f5;border-radius:999px;font-size:15px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{border:1px solid #dbe6f5;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
-.chip.on{background:#1677ff;color:#fff;border-color:#1677ff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(22,119,255,.08);display:flex;flex-direction:column}
-.card .cat{font-size:12px;color:#1677ff;font-weight:700}
-.card h3{margin:6px 0;font-size:17px}
-.opt{background:#e6f4ff;border-radius:12px;padding:12px;margin:0 0 12px}.opt .opt-label{font-size:12px;font-weight:800;color:#0958d9;letter-spacing:.5px}.opt p{font-size:13.5px;color:#2b3a52;line-height:1.7;margin:6px 0 8px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:12px;background:#fff;color:#0958d9;border:1px solid #bcd8ff;border-radius:999px;padding:3px 10px;font-weight:700}.prompt-label{font-size:12px;font-weight:800;color:#8a94a6;letter-spacing:.5px;margin:0 0 6px}
-.card pre{flex:1;white-space:pre-wrap;word-break:break-word;background:#f5f8ff;border-radius:12px;padding:12px;font-size:13px;line-height:1.7;margin:0 0 12px;font-family:inherit;max-height:220px;overflow:auto}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-button{cursor:pointer;border:0;border-radius:999px;padding:9px 16px;font-size:14px}
-.primary{background:#1677ff;color:#fff}.ghost{background:#e6f4ff;color:#0958d9}.fav.on{background:#fff3d6;color:#b7791f}
-#composerBar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dbe6f5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9}
-#composerInfo{font-size:14px;color:#5b6b82}
-footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:#8a94a6;line-height:1.8}
-.empty{text-align:center;color:#8a94a6;padding:40px 0}
-@media(max-width:560px){header h1{font-size:22px}.grid{grid-template-columns:1fr}}
-</style>
+<title>AI Dev Toolbox V2.0 · AI开发提示词与指令生成工作台</title>
+<meta name="description" content="面向AI编程用户、独立开发者与零基础用户的开发提示词工作台：口语需求生成指令、提示词库、组合器、场景套餐、动效演示，本地运行无需登录。">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
-<header>
-<h1>App开发提示词库</h1>
-<p>开发App时的69个优化要点先展示清楚：优化什么、为什么、有什么效果；下面给出对应提示词，填好变量一键复制，还可组合成完整开发提示词包。</p>
+<header id="topbar">
+  <div class="brand"><span class="logo">◆</span><div><strong>AI Dev Toolbox</strong><small>V2.0 · 提示词与指令生成工作台</small></div></div>
+  <div class="top-search"><input id="globalSearch" placeholder="搜索提示词：试试「丝滑」「廉价」「马虎」  Ctrl+K" autocomplete="off"><div id="suggest" hidden></div></div>
+  <nav class="top-nav" id="topNav">
+    <button data-view="home" class="on">首页</button><button data-view="library">提示词库</button><button data-view="generator">生成器</button><button data-view="motion">动效专区</button><button data-view="fav">收藏</button><button data-view="mine">我的</button>
+  </nav>
+  <button id="themeBtn" class="icon-btn" title="深浅色切换">◐</button>
 </header>
-<main>
-<section class="panel">
-<h2>① 填变量（自动替换所有模板）</h2>
-<div class="vars">
-<label>App名称<input id="v_app" placeholder="如：校易集" value="我的App"></label>
-<label>核心功能<input id="v_feature" placeholder="如：校园二手交易" value="核心功能"></label>
-<label>技术栈<input id="v_tech" placeholder="如：React Native + Node.js" value="React Native"></label>
-<label>目标用户<input id="v_user" placeholder="如：在校大学生" value="目标用户"></label>
-<label>平台<input id="v_platform" placeholder="如：iOS / Android / 微信小程序" value="iOS / Android"></label>
-</div>
-</section>
-<section class="panel">
-<h2>② 搜索与分类</h2>
-<div class="toolbar">
-<input id="search" placeholder="搜索优化要点或提示词，如：卡顿 / 登录 / 配色">
-<button class="ghost" id="favOnlyBtn">只看收藏</button>
-<button class="ghost" id="stageBtn">一键勾选全流程</button>
-</div>
-<div class="chips" id="chips"></div>
-</section>
-<div class="grid" id="grid"></div>
-<p class="empty" id="empty" hidden>没有匹配的提示词，换个关键词试试。</p>
+
+<main id="app">
+  <!-- 首页 -->
+  <section class="view" id="view-home">
+    <div class="hero reveal">
+      <h1>不懂编程，也能给 AI 下专业指令</h1>
+      <p>说一句口语需求，本地规则引擎匹配提示词并组合成可直接执行的开发指令。支持 Muse、ChatGPT、Codex、Claude、Cursor。无需登录，数据只存本机浏览器。</p>
+      <div class="hero-gen"><input id="heroInput" placeholder="例如：我想让小程序更加丝滑，不改变原有功能"><button class="primary" id="heroGo">生成指令</button></div>
+      <div class="hero-chips" id="heroChips"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <h2 class="sec-title reveal">一键场景套餐</h2>
+    <div class="pkg-grid" id="pkgGrid"></div>
+    <h2 class="sec-title reveal">八大分类</h2>
+    <div class="cat-grid" id="catGrid"></div>
+    <div class="panel reveal"><h3>与 MotionLab 联动</h3><p>动效灵感与更多交互效果在独立站 MotionLab，两个站互不影响：<a href="https://jk1186439-dotcom.github.io/motionlab/" target="_blank" rel="noopener">打开 MotionLab ↗</a>。本站动效专区可直接演示并复制对应提示词。</p></div>
+  </section>
+
+  <!-- 提示词库：三栏 -->
+  <section class="view" id="view-library" hidden>
+    <div class="lib-layout">
+      <aside class="lib-left" id="libLeft">
+        <div class="side-head"><strong>分类</strong><button class="mini" id="collapseLeft">⟨</button></div>
+        <div id="catTree"></div>
+        <div class="side-head"><strong>变量</strong></div>
+        <div class="vars">
+          <label>App名称<input id="v_app" value="我的App"></label>
+          <label>核心功能<input id="v_feature" value="核心功能"></label>
+          <label>技术栈<input id="v_tech" value="React Native"></label>
+          <label>目标用户<input id="v_user" value="目标用户"></label>
+          <label>平台<input id="v_platform" value="iOS / Android"></label>
+        </div>
+      </aside>
+      <div class="lib-mid" id="libMid">
+        <div class="lib-toolbar">
+          <input id="libSearch" placeholder="中文搜索：丝滑 / 卡顿 / 廉价 / 不改变原有功能…" autocomplete="off">
+          <select id="platformFilter"><option value="">全部平台</option></select>
+          <span id="resultCount"></span>
+        </div>
+        <div id="searchHistory"></div>
+        <div id="promptList"></div>
+        <p class="empty" id="libEmpty" hidden>没有匹配结果，换个口语词试试，如「丝滑」「不好看」「马虎」。</p>
+      </div>
+      <aside class="lib-right" id="libRight"></aside>
+    </div>
+  </section>
+
+  <!-- 生成器 -->
+  <section class="view" id="view-generator" hidden>
+    <div class="panel reveal">
+      <h2>自然语言生成器</h2>
+      <p class="muted">本地关键词 + 中文同义词 + 意图规则匹配，不调用大模型，不伪装实时生成。匹配依据会明确展示。</p>
+      <textarea id="genInput" rows="3" placeholder="用口语说你的需求，例如：我的网站看着很廉价，想高级一点，但不要乱改功能"></textarea>
+      <div class="row"><button class="primary" id="genGo">匹配并组合</button><span id="genBasis" class="muted"></span></div>
+      <div id="genResult"></div>
+    </div>
+    <div class="panel reveal"><h3>项目档案</h3><div id="projectBox"></div></div>
+    <div class="panel reveal"><h3>原有功能保护模式</h3><p class="muted">勾选的规则会自动融合进组合器最终提示词。</p><div id="protectBox" class="check-grid"></div></div>
+  </section>
+
+  <!-- 动效 -->
+  <section class="view" id="view-motion" hidden>
+    <h2 class="sec-title">可视化动效专区</h2>
+    <p class="muted">每个效果都是真实可操作演示，含优化前后对比、参数、适用范围、实现说明与对应提示词。更多灵感见 <a href="https://jk1186439-dotcom.github.io/motionlab/" target="_blank" rel="noopener">MotionLab ↗</a></p>
+    <div class="motion-grid" id="motionGrid"></div>
+  </section>
+
+  <section class="view" id="view-fav" hidden>
+    <h2 class="sec-title">我的收藏</h2><div id="favList"></div>
+    <p class="empty" id="favEmpty" hidden>还没有收藏，去提示词库点 ☆ 收藏。</p>
+  </section>
+
+  <section class="view" id="view-mine" hidden>
+    <div class="panel"><h3>我的</h3><div id="mineBox"></div></div>
+    <div class="panel"><h3>组合器（移动端入口）</h3><div id="composerMobile"></div></div>
+  </section>
 </main>
-<div id="composerBar">
-<span id="composerInfo">组合器：已选 0 条</span>
-<button class="primary" id="copyPack">复制提示词包</button>
-<button class="ghost" id="clearPack">清空</button>
-</div>
-<footer>方法参考出处（仅学习借鉴，提示词为原创整理）：Superpowers、Sequential Thinking、UI UX Pro Max、Context7、Microsoft Learn、DeepWiki、Playwright、Chrome DevTools、微信小程序官方CLI文档等公开项目与文档。</footer>
-<script>
-const CATS=["需求分析","UI设计","前端开发","后端API","数据库","深度思考","系统调试","TDD测试","代码审查","性能优化","部署发布","文档查询","自动化测试","小程序开发","项目维护","完成前验证"];
-const P=[
-["需求分析","一句话想法变需求文档","把模糊想法拆成可开发的需求","我想做一个{platform}应用「{app}」，核心功能是{feature}，目标用户是{user}。请先不要写代码，先输出：1)用户痛点与使用场景；2)核心功能清单（MVP必做/以后再做分开）；3)每个功能的验收标准；4)页面清单与跳转关系；5)风险与待确认问题。信息不足时先列出你需要我确认的问题，不要自行假设关键业务规则。"],
-["需求分析","竞品拆解","分析同类产品找差异点","请帮我拆解3个与「{app}」同类的产品（{feature}方向）：各自的核心卖点、主要页面、收费方式、用户差评集中点。最后给出「{app}」可以差异化的3个切入点，并说明每个切入点的开发成本（低/中/高）和验证方法。只写你能确认的信息，不确定的标注「不确定」。"],
-["需求分析","用户故事与优先级","把功能排成开发顺序","把「{app}」的{feature}拆成用户故事，格式：作为{user}，我希望……以便……。每条标注优先级P0/P1/P2、预估工作量（天）、依赖关系。最后给出第一个可上线版本的范围，并说明为什么砍掉其余功能不影响核心价值。"],
-["需求分析","边界与异常清单","提前想清异常情况","针对「{app}」的{feature}，列出边界与异常情况清单：空数据、网络断开、重复点击、输入超长/非法、权限不足、登录过期、并发冲突。每种情况给出产品层面的处理方式（提示文案/兜底页面/重试策略），不要写代码。"],
-["UI设计","设计系统生成","先定规范再画页面","为{platform}应用「{app}」（用户：{user}）建立设计系统：主色/辅助色/功能色（给HEX）、字体层级（标题/正文/辅助字号行高）、间距体系、圆角、阴影、按钮/卡片/输入框/列表的样式规范、深色模式适配规则。风格要求：清爽、年轻、有品牌感，避免大面积渐变和廉价彩色图标。输出成可直接写进代码的变量表。"],
-["UI设计","页面视觉方案","单页面的完整视觉描述","为「{app}」的{feature}页面出视觉方案：布局结构（从上到下分区）、每区元素与对齐方式、信息层级（什么最突出）、配色与字号、空状态/加载状态/错误状态长什么样、点击反馈动效。适配320-430px宽度，指出小屏时哪些元素要缩小或隐藏。"],
-["UI设计","UI走查清单","上线前逐项检查视觉","对「{app}」做UI走查，按清单逐项检查并给出问题位置和改法：文字重叠/截断、图片变形、按钮可点区域是否≥44pt、底部栏遮挡、安全区、键盘遮挡输入框、颜色对比度、间距一致性、图标风格统一、动效是否卡顿或跳动。只报真实存在的问题，不要凑数。"],
-["UI设计","配色方案对比","三套配色选一套","为「{app}」给出3套配色方案（稳重专业/清新年轻/高级极简各一），每套含主色、深色、浅色背景、强调色、文字色HEX，并说明适用场景和风险。结合{user}的审美推荐一套并说明理由。"],
-["前端开发","React页面开发","组件化写一个页面","用React+TypeScript开发「{app}」的{feature}页面。要求：组件拆分合理、状态管理清晰、接口请求有loading/错误/空状态、表单有校验、移动端适配。先列文件结构和组件树，确认后再写代码；代码要完整可运行，不要省略号，不要用假数据冒充接口。"],
-["前端开发","Vue页面开发","Vue3组合式API","用Vue3+TypeScript（组合式API）开发「{app}」的{feature}页面。要求：script setup写法、Pinia管理状态、路由懒加载、请求封装统一处理错误、列表分页与下拉刷新。先给目录结构，再逐文件给完整代码，并说明如何本地运行验证。"],
-["前端开发","React Native开发","跨平台App页面","用React Native开发「{app}」的{feature}（{platform}）。要求：导航结构清晰、安全区适配、列表用FlatList优化、图片缓存、离线时有提示、iOS/Android差异处理。先说明依赖选型理由，再给完整代码和真机调试步骤。"],
-["前端开发","Flutter开发","Flutter页面与状态","用Flutter开发「{app}」的{feature}页面。要求：Widget拆分、状态管理方案说明（Provider/Riverpod选一并说明理由）、主题统一、网络请求与错误处理、不同屏幕尺寸适配。给出完整Dart代码和运行验证方法。"],
-["后端API","REST接口设计","先设计接口再写实现","为「{app}」的{feature}设计REST API：资源划分、每个接口的方法/路径/请求参数/响应结构/错误码、鉴权方式、分页与排序约定、限流策略。输出接口表，并给出一个完整示例请求与响应。设计要考虑{user}的使用规模，不要过度设计。"],
-["后端API","后端服务实现","Node.js完整服务","用Node.js+{tech}实现「{app}」的{feature}后端：目录结构、路由、参数校验、统一错误处理、日志、环境变量管理（密钥不进代码）、接口自测方法。代码完整可运行，并说明本地启动和验证每个接口的命令。"],
-["后端API","登录鉴权方案","账号体系设计","为「{app}」设计登录鉴权：注册/登录/退出/找回密码流程、Token方案（有效期/刷新/吊销）、密码存储方式、防暴力破解、第三方登录是否需要。结合{platform}平台规范，给出流程图文字版和接口清单，标注安全红线（不存明文密码、不把密钥放前端）。"],
-["数据库","表结构设计","从功能推导数据模型","为「{app}」的{feature}设计数据库表结构：每张表的字段/类型/约束/索引、表间关系、软删除与时间字段、数据量增长后的分表或归档考虑。输出建表SQL和ER关系文字说明，并指出哪些查询需要建索引及原因。"],
-["数据库","慢查询优化","定位并优化SQL","这是「{app}」里一条慢查询：[粘贴SQL和表结构]。请分析执行计划、指出慢的原因（全表扫描/索引失效/回表/排序），给出优化后的SQL和索引建议，并说明如何验证优化效果（前后耗时对比方法）。不要凭空猜表结构，信息不足先问我。"],
-["深度思考","分步拆解复杂任务","Sequential Thinking式拆解","用分步思考方式拆解这个任务：「{app}」实现{feature}。要求：一步一步推进，每步写清当前判断、依据、不确定点；发现前面假设错了要明确修正；至少考虑2种方案并对比取舍；最后给出结论、执行顺序和验证方法。不要跳步，不要一开始就给最终答案。"],
-["深度思考","方案对比决策","多方案选最优","针对「{app}」的{feature}，提出3种实现方案，逐项对比：开发成本、性能、维护难度、扩展性、风险。结合{user}规模和{platform}限制推荐一种，说明放弃其他方案的理由，以及什么情况下应该改选其他方案。"],
-["深度思考","反方审查","找自己方案的漏洞","以反方审查者身份挑「{app}」{feature}方案的毛病：假设哪里不成立、边界情况、失败模式、安全隐患、成本低估、用户真实使用与设想的差距。每条问题给出严重程度和可执行的改进办法。不要客套，问题越具体越好。"],
-["系统调试","系统化定位Bug","先定位根因再改","「{app}」出现问题：[描述现象/报错/截图信息]。请系统化调试：1)复述现象并区分事实与猜测；2)列出可能原因并按概率排序；3)给出逐个排除的验证方法；4)定位根因后给最小修复；5)说明如何验证修好且没引入新问题。不要没定位就乱改代码，不要用删除功能的方式消灭报错。"],
-["系统调试","报错信息解读","看懂报错再动手","解读这个报错：[粘贴完整报错]。说明：报错类型、发生位置、触发条件、最常见原因、排查顺序、修复方法。结合「{app}」的{tech}技术栈给具体到文件和代码的改法，并提醒同类问题在项目里可能还有哪些位置。"],
-["系统调试","修一处查全项目","同类问题批量排查","刚修复了「{app}」的一个问题：[描述问题与修复]。请在整个项目里搜索同类写法/同类隐患，列出所有位置（文件+行号+风险等级），逐个给出修复建议，并补充一个能防止复发的检查方法或自动化测试。"],
-["TDD测试","先写测试再写功能","红绿重构流程","用TDD开发「{app}」的{feature}：先根据验收标准写测试用例（正常/边界/异常），运行确认失败，再写最小实现让测试通过，最后重构。把每一步的测试代码、实现代码和运行结果都展示出来，不要跳过失败验证这一步。"],
-["TDD测试","补单元测试","给已有代码加测试","为「{app}」的这段代码补单元测试：[粘贴代码]。覆盖正常路径、边界值、异常输入、外部依赖失败（用mock）。说明每个用例测什么、为什么这样测，给出运行命令和预期结果。不要为了覆盖率写无意义断言。"],
-["代码审查","全面代码审查","查Bug/安全/性能","审查「{app}」的这段代码：[粘贴代码或文件]。按优先级输出：1)功能Bug与边界问题；2)安全问题（注入/越权/密钥泄露）；3)性能问题；4)可维护性问题。每条给出位置、原因、修改示例。只报真实问题，按严重程度排序，不要泛泛而谈。"],
-["代码审查","上线前审查","发布前最后一遍","「{app}」准备上线，做发布前审查清单并逐项结论：调试代码/日志残留、密钥与环境变量、错误提示是否暴露内部信息、权限校验、数据备份、回滚方案、版本号与更新日志、隐私合规（权限申请说明）。不通过的项给出处理办法。"],
-["性能优化","启动与页面性能","找卡顿根源","「{app}」在{platform}上卡顿：[描述场景]。请给出性能排查方案：如何测量（工具与指标）、常见瓶颈（主线程阻塞/图片过大/列表渲染/重复请求）、逐项优化方法、优化前后的对比验证标准。先测量再优化，不要凭感觉改。"],
-["性能优化","包体积瘦身","减小安装包","分析「{app}」包体积：如何找出占用最大的依赖与资源、哪些可以移除/替换/懒加载、图片与字体压缩策略、代码分割方法。给出瘦身目标和每项的预期收益与风险，改完如何验证功能不受影响。"],
-["部署发布","发布流程清单","从打包到上架","为「{app}」（{platform}）制定发布流程：版本号规则、打包配置检查、测试环境验证、应用商店资料（截图/描述/隐私政策）、审核常见被拒原因与规避、灰度发布与回滚方案。输出可勾选的清单，每项标注负责人和完成标准。"],
-["部署发布","CI/CD搭建","自动化构建发布","为「{app}」搭建CI/CD：代码提交后自动跑检查/测试/构建，合并主分支后自动部署测试环境，手动触发正式发布。给出配置文件完整内容、密钥存放方式（不进仓库）、失败通知、回滚方法。结合{tech}技术栈。"],
-["文档查询","查官方文档再写代码","Context7式查证","开发「{app}」的{feature}前，先查{tech}的最新官方文档确认：当前推荐API、已废弃写法、版本差异、官方示例。引用文档结论时标注来源；文档与你的记忆冲突时以文档为准。查证完成后再写代码，并说明用了哪个版本的API。"],
-["文档查询","读开源项目源码","DeepWiki式理解仓库","帮我理解这个开源项目：[仓库地址]。输出：项目解决什么问题、整体架构与目录职责、核心流程走读、关键文件清单、如何本地跑起来、许可证与商用注意事项。只写能从仓库确认的内容，不确定的标注。"],
-["文档查询","微软技术文档查询","Windows/.NET开发查证","我要用{tech}开发「{app}」的{feature}，请先查Microsoft Learn官方文档：推荐做法、API签名、平台版本要求、官方示例链接。基于文档给出实现方案，标注每处关键结论的文档出处，不要凭记忆编造API。"],
-["自动化测试","端到端测试用例","模拟真实用户操作","为「{app}」的{feature}设计端到端测试：核心流程用例（打开→操作→断言结果）、异常流程（断网/空数据/重复提交）、每个用例的步骤与预期。给出用Playwright或对应框架实现的代码骨架和运行方法，说明如何避免用例不稳定（等待策略）。"],
-["自动化测试","页面自动检查","打开页面查问题","自动打开「{app}」的页面[地址]做检查：控制台报错、网络请求失败、页面元素缺失、移动端宽度下布局溢出、加载耗时。输出问题清单（位置+现象+建议），区分真实问题和误报。"],
-["小程序开发","小程序页面开发","原生WXML/WXSS/JS","用微信小程序原生开发「{app}」的{feature}页面。注意小程序限制：WXML不能写复杂JS表达式、WXSS选择器限制、setData性能、自定义导航与tabBar、安全区适配。先给页面结构，再给完整wxml/wxss/js/json代码，并说明在开发者工具里如何编译验证、看控制台报错。"],
-["小程序开发","小程序报错排查","编译与运行错误","微信小程序「{app}」报错：[粘贴控制台/问题面板信息]。请定位文件与行号、说明根因（语法/组件未注册/路径错误/数据未定义等）、给出最小修复，并提醒同类错误在项目其他文件的排查方法。修复后说明如何重新编译确认错误归零。"],
-["小程序开发","小程序发布准备","体验版到正式版","「{app}」小程序发布前检查：合法域名配置、隐私协议与权限说明、类目资质、体验版测试清单、提审资料、常见审核被拒原因、版本回滚。输出可勾选清单，标注哪些必须在微信公众平台后台操作。"],
-["项目维护","项目规范文件","让AI长期接手项目","为「{app}」建立项目维护规范文件：AGENTS.md（开发规则/禁止事项）、ARCHITECTURE.md（架构与目录）、TASKS.md（待办）、BUGS.md（问题记录格式）、CHANGELOG.md（版本记录）、TEST_REPORT.md（测试记录）。给出每个文件的模板内容，要求后续开发先读规范、改完更新记录。"],
-["项目维护","接手老项目","先摸清再动手","接手「{app}」这个已有项目（{tech}）：先只读分析不改代码，输出目录结构、核心模块职责、数据流、已知问题与技术债、本地运行方法、改动风险点。然后给出分阶段改进计划，每阶段可独立验证，不推倒重来、不删已有功能。"],
-["项目维护","版本与备份策略","改坏了能回退","为「{app}」制定版本管理策略：Git分支规范、提交信息格式、版本号规则、改动前备份/检查点、稳定版标记、回滚操作步骤。结合日常开发场景给出可直接执行的命令清单。"],
-["完成前验证","交付前自检","声称完成前先验证","在声称「{app}」的{feature}完成前做自检：逐条对照原始需求是否实现、实际运行/编译是否通过、核心流程是否亲手测过、异常情况是否处理、是否引入新报错、未验证的部分明确标注。输出验证报告：已实际验证/仅完成代码/尚未实现/需要真机验证，分类列清，不许把没测的写成已完成。"],
-["完成前验证","回归测试清单","改完不弄坏旧功能","「{app}」刚改了{feature}，制定回归测试清单：受影响的旧功能、核心主流程、登录/支付等关键路径、不同屏幕尺寸、空数据与断网。逐项写操作步骤和预期结果，测完输出通过/失败汇总，失败项给出定位思路。"],
-["前端开发","列表与瀑布流","商品/内容流页面","开发「{app}」的{feature}列表页（{tech}）：分页加载、骨架屏、空状态、下拉刷新、图片懒加载与占位、快速滚动不卡顿、点击进详情保留滚动位置。给出完整代码和性能注意事项，说明数据量大时如何优化。"],
-["后端API","文件上传接口","图片/附件上传","为「{app}」设计并实现文件上传：前端直传还是经服务器的取舍、文件类型与大小校验、存储方案、访问权限、防盗链、上传进度与失败重试。结合{platform}给出接口与代码，标注安全红线（不信任前端传的文件名与类型）。"],
-["数据库","缓存策略设计","Redis缓存怎么用","为「{app}」的{feature}设计缓存：哪些数据值得缓存、缓存key设计、过期与更新策略、缓存穿透/雪崩防护、一致性取舍。给出伪代码和命中率监控方法，说明不用缓存时性能是否真的不够，避免过度设计。"],
-["UI设计","动效设计规范","动得克制有目的","为「{app}」制定动效规范：页面转场、列表入场、按钮反馈、加载动画的时长与缓动曲线；哪些地方不要动效；如何避免动画卡顿与闪烁。结合{platform}平台习惯，给出可落地的参数表。"],
-["需求分析","MVP范围裁剪","先上线最小版本","「{app}」功能太多做不完。帮我裁剪MVP：保留能验证核心价值（{feature}）的最小功能集，砍掉或延后的逐个说明理由和以后补上的时机。给出MVP的页面清单、开发顺序和上线后看什么数据决定下一步。"],
-["系统调试","偶现Bug定位","时好时坏的问题","「{app}」有个偶现问题：[描述]，不是每次都出现。请设计定位方案：如何加日志埋点、记录哪些上下文、如何构造复现条件、常见偶现原因（竞态/缓存/时区/弱网）逐个排除的方法。拿到日志后如何判断根因。"],
-["TDD测试","接口测试用例","API自动化测试","为「{app}」的{feature}接口写自动化测试：正常请求、参数缺失/非法、未登录/越权、重复提交、并发。给出测试代码、测试数据准备与清理方法、运行命令，说明如何接入CI在每次提交时自动跑。"],
-["代码审查","安全专项审查","防注入防越权","对「{app}」做安全审查：SQL/命令注入、XSS、越权访问他人数据、敏感信息泄露、文件上传漏洞、接口限流与验证码。逐项给出检查方法、风险示例和修复代码。结合{tech}技术栈，不要只列概念。"],
-["部署发布","服务器部署方案","后端上线部署","把「{app}」后端部署上线：服务器选型、进程守护、反向代理与HTTPS、环境变量与密钥管理、日志与监控、备份与回滚。给出完整命令清单和部署后验证步骤，标注费用相关项让我确认后再执行。"],
-["小程序开发","小程序性能优化","启动慢/页面卡","优化「{app}」小程序性能：启动耗时分析、分包加载、setData调用优化、图片压缩与懒加载、长列表渲染、首屏数据预取。给出测量方法（开发者工具性能面板看什么）和逐项改法，改完对比验证。"],
-["项目维护","技术债清理计划","渐进式重构","「{app}」代码越来越难维护。制定渐进清理计划：先盘点问题（重复代码/超大文件/过时依赖）按风险排序，每步小改动可验证、改前有测试或备份、不影响现有功能。给出第一周就能落地的3件事。"],
-["完成前验证","真机验证清单","模拟器过了不算完","「{app}」在模拟器正常，上真机前制定验证清单：不同机型与系统版本、弱网/断网、权限弹窗、键盘遮挡、安全区、后台切换与恢复、长时间使用发热耗电。逐项记录结果，问题标注机型与复现步骤。"],
-["深度思考","从零规划整个App","全程路线图","从零规划「{app}」（{feature}，用户{user}，平台{platform}）：分阶段路线（需求→设计→开发→测试→发布→运营），每阶段目标、产出物、验收标准、主要风险。技术选型给出推荐与理由。先给路线图，不要直接写代码，我确认后再逐阶段推进。"],
-["前端开发","表单与校验","注册/发布表单","开发「{app}」的{feature}表单（{tech}）：字段校验规则与错误提示位置、防重复提交、草稿保存、键盘适配、提交失败保留已填内容。给出完整代码和校验用例清单。"],
-["后端API","消息推送方案","通知触达用户","为「{app}」设计消息推送：推送场景与文案规范、{platform}平台推送通道与权限申请时机、用户关闭推送时的兜底（站内消息）、防打扰策略、推送效果统计。给出接口与数据表设计。"],
-["数据库","数据备份与恢复","防丢数据","为「{app}」制定数据备份方案：备份频率与保留周期、备份存放位置、全量与增量取舍、恢复演练步骤、误删数据的找回方法。给出可执行的脚本思路和验证备份可用的方法，不要只备份不验证。"],
-["UI设计","空状态与引导设计","没数据时说什么","设计「{app}」的空状态与新手引导：首次打开、列表为空、搜索无结果、网络错误四种状态的文案与插图方向、引导步骤（不超过3步）、跳过与再次查看入口。文案口语化，面向{user}。"],
-["自动化测试","回归自动化接入","每次改动自动测","把「{app}」的核心流程做成自动化回归：选哪些用例、用什么框架、测试数据如何准备、失败时如何定位（截图/日志）、接入CI的配置。给出从0到跑通的完整步骤和维护成本说明。"],
-["性能优化","图片与资源优化","加载快一半","优化「{app}」的图片与资源加载：格式选择、尺寸按需下发、懒加载、占位图、CDN缓存策略、首屏关键资源预加载。给出量化目标和验证方法（加载耗时前后对比）。"],
-["需求分析","收费模式设计","怎么赚钱不伤体验","为「{app}」设计收费模式：免费与付费功能划分、定价档位、付费墙出现时机、退款与客服口径、{platform}平台支付规范与抽成。结合{user}付费意愿给出推荐方案和验证方法（先小范围测试）。"],
-["系统调试","线上问题应急","用户反馈出事了","「{app}」线上出问题：[描述]。制定应急流程：先止血（回滚/关功能开关/降级）、影响范围确认、用户沟通文案、根因定位、修复与验证、事后复盘模板。按时间顺序列出每一步做什么、谁确认。"],
-["代码审查","依赖与许可证检查","第三方库风险","检查「{app}」的第三方依赖：版本是否过时、有无已知漏洞、许可证是否允许商用、体积占用、维护活跃度。输出风险清单和升级/替换建议，升级前如何验证不破坏现有功能。"],
-["部署发布","应用商店上架资料","截图文案准备","准备「{app}」上架资料：应用名称与副标题、关键词、描述文案（突出{feature}）、截图清单（每张展示什么）、隐私政策要点、审核备注怎么写。面向{user}，文案不夸大不违规。"],
-["项目维护","文档补齐","让下一个人看得懂","为「{app}」补齐项目文档：README（简介/运行方法/目录说明）、接口文档、部署文档、常见问题。基于现有代码如实编写，跑不通的步骤标注出来，不要编造不存在的功能。"],
-["完成前验证","用户视角验收","当一回真实用户","以{user}的真实视角验收「{app}」的{feature}：第一次打开是否看得懂、核心流程几步完成、哪里会卡住或误解、文案是否说人话、出错时是否知道怎么办。输出问题清单按影响排序，给出改法建议。"]
-];
-const OPT=[
-["效率 · 少返工","想法模糊就直接写代码，最容易做到一半推翻重来。先拆痛点、MVP范围、验收标准和页面关系，把不确定问题提前问清。收益：开发有依据，返工大幅减少。"],
-["定位 · 决策","闭门造车容易做出和竞品一模一样的东西。先拆同类产品的卖点、差评和收费方式，再找差异化切入点并评估成本。收益：定位清晰，不盲目堆功能。"],
-["排期 · 效率","功能全堆在一起，不知道先做哪个、做到什么程度能上线。拆成用户故事并标优先级、工作量和依赖，圈定第一个版本。收益：排期可控，能尽早上线验证。"],
-["稳定 · 体验","只想正常流程，上线后空数据、断网、重复点击全是坑。提前列边界与异常清单并定好提示和兜底。收益：少崩溃、少差评，用户知道下一步怎么办。"],
-["视觉 · 一致性","每个页面随手配色定字号，越做越乱、越改越累。先定设计系统变量和组件规范，再画页面。收益：全App风格统一，改一处全局生效。"],
-["体验 · 视觉","直接写页面容易层级不清、重点不突出。先规划分区、信息层级和空/加载/错误状态，并适配小屏。收益：一次做到位，不用来回改版。"],
-["质量 · 体验","遮挡、截断、按钮点不到，往往上线后才被用户发现。用清单逐项走查可点区域、安全区、对比度和间距。收益：视觉问题提前清零。"],
-["视觉 · 决策","凭感觉选色容易和目标用户审美错位。给出三套风格配色对比并说明适用与风险，再推荐一套。收益：选色有依据，决策更快。"],
-["质量 · 维护","一个文件写完整个页面，状态混乱还用假数据冒充接口。先定组件树，再处理加载/错误/空状态和表单校验。收益：代码可维护，联调不翻车。"],
-["维护 · 性能","Vue写法混杂、请求散落各处，后期难改。统一组合式API、状态管理、路由懒加载和请求错误处理。收益：结构清晰，页面加载更快。"],
-["性能 · 稳定","跨平台最怕双端差异、安全区和长列表卡顿。提前处理导航、列表优化、图片缓存和离线提示。收益：iOS/Android都稳定流畅。"],
-["维护 · 扩展","Widget越写越臃肿、状态到处传。先拆分组件、选定状态方案、统一主题并适配多尺寸。收益：后续加功能不牵一发动全身。"],
-["协作 · 效率","接口随写随改，前后端反复扯皮联调。先定资源、参数、响应、错误码和鉴权约定。收益：联调一次过，改动有据可查。"],
-["稳定 · 安全","后端目录、校验、日志、密钥管理混乱，上线就是隐患。统一结构、参数校验、错误处理和环境变量。收益：服务可上线、可排查、不漏密钥。"],
-["安全 · 稳定","登录鉴权随手做，密码和Token最容易埋雷。提前设计有效期、刷新、吊销和防暴力破解。收益：账号安全，合规风险低。"],
-["数据 · 扩展","先写功能后补字段，改表又痛又险。先设计字段、约束、索引和表间关系，并考虑数据增长。收益：数据结构稳，查询快，扩展不推倒。"],
-["性能 · 效率","查询慢就瞎加索引，往往没效果。先看执行计划定位全表扫描、回表和排序问题，再优化并对比验证。收益：真正变快，而不是感觉变快。"],
-["决策 · 质量","复杂任务一上来给结论，假设错了全盘错。分步推进、写清依据和不确定点，错了明确修正并对比方案。收益：结论可靠，执行顺序清楚。"],
-["决策 · 成本","技术选型拍脑袋，后期后悔成本最高。三种方案按成本、性能、维护和风险逐项对比。收益：选得明白，也知道何时该改选。"],
-["风险 · 质量","自己的方案自己看不见漏洞。用反方视角挑假设、边界、安全和成本低估问题。收益：坑提前暴露，改在动手之前最便宜。"],
-["效率 · 稳定","乱改代码修Bug，越修越坏。先分清事实与猜测，按概率列原因逐个排除，再做最小修复并验证。收益：定位快，不引入新问题。"],
-["效率 · 质量","看不懂报错就盲目试错，浪费大量时间。先解读类型、位置和触发条件，再按顺序排查。收益：少走弯路，还能顺手查同类隐患。"],
-["质量 · 稳定","同类Bug修完一个又冒一个。修完一处后全项目搜索同类写法，分级修复并加防复发检查。收益：一次根治，不反复救火。"],
-["质量 · 维护","写完功能才补测试，边界最容易漏。先写失败测试，再最小实现，最后重构并展示结果。收益：敢改代码，回归有保障。"],
-["质量 · 维护","老代码没测试不敢动，一改就怕坏。补正常、边界、异常和依赖失败用例，拒绝无意义断言。收益：覆盖真风险，维护有底气。"],
-["质量 · 安全","Bug、安全、性能问题混在一起看不清。按严重程度分级审查，给位置、原因和修改示例。收益：改得准，不漏高危问题。"],
-["安全 · 稳定","调试残留、密钥泄露常在上线前一刻才发现。用发布清单逐项检查并给结论。收益：上线安心，出问题能回滚。"],
-["性能 · 体验","凭感觉优化卡顿，常常白忙。先测量定位主线程、图片、列表和重复请求瓶颈，再逐项优化对比。收益：真正流畅，效果可验证。"],
-["性能 · 转化","包太大下载慢、流失高，还可能卡审核。找出大依赖与资源，移除、替换、懒加载和压缩。收益：安装转化更好，更新更快。"],
-["效率 · 稳定","上架时手忙脚乱，最怕被拒和出事没法回滚。提前定版本、打包、资料、审核规避和灰度回滚清单。收益：发布一次过，风险可控。"],
-["效率 · 稳定","手动打包部署最容易出错和漏测。提交自动检查测试构建，合并自动部署，发布手动触发。收益：交付更快，每次发布都一致。"],
-["准确 · 效率","AI凭记忆写代码，容易用已废弃API。先查最新官方文档并标注来源和版本，再动手。收益：少报错，写法跟得上当前版本。"],
-["效率 · 合规","开源项目拿来就用，不懂架构和许可证容易踩坑。先理清架构、核心流程、关键文件和商用注意事项。收益：用得稳，不侵权。"],
-["准确 · 效率","Windows/.NET开发最怕编造API签名和版本要求。先查Microsoft Learn并标注文档出处。收益：方案准确，少走弯路。"],
-["质量 · 效率","手工点测核心流程又慢又漏。把核心与异常流程做成端到端用例，处理好等待策略防不稳定。收益：回归自动跑，问题早发现。"],
-["质量 · 体验","控制台报错和移动端溢出常上线后才暴露。自动打开页面检查报错、请求、元素和布局。收益：问题在发布前清掉。"],
-["效率 · 稳定","按Web写法写小程序，处处踩平台限制。提前注意WXML表达式、WXSS选择器、setData和安全区。收益：编译一次过，页面不卡。"],
-["效率 · 质量","小程序报错看不懂就乱改，越改越多。定位文件行号和根因，做最小修复，再查同类并重编译确认归零。收益：修得快，不留尾巴。"],
-["效率 · 合规","域名、隐私、类目漏配，提审直接被拒。发布前逐项检查并标注后台操作。收益：提审顺利，少来回补资料。"],
-["维护 · 协作","AI或新人每次接手都失忆，容易乱改。建立规范、架构、任务、Bug和版本记录文件。收益：长期可维护，交接不靠口头传。"],
-["维护 · 稳定","接手老项目上来就重构，最容易删掉已有功能。先只读摸清模块、数据流和风险，再分阶段改进。收益：安全迭代，不推倒重来。"],
-["稳定 · 效率","改坏了回不去，是开发最痛的事。定分支、提交、版本和检查点规范，备好回滚命令。收益：敢改敢试，出事能退。"],
-["质量 · 可信","没实际测过就说完成，交付最容易翻车。逐条对照需求实测，未验证的明确分类标注。收益：交付可信，问题不藏着。"],
-["稳定 · 质量","改了A坏了B，是最常见的线上事故。按受影响功能、关键路径和异常场景逐项回归。收益：新功能上线，旧功能不陪葬。"],
-["性能 · 体验","列表页最容易卡顿、图片跳动、空状态难看。做好分页、骨架屏、懒加载占位和滚动位置保留。收益：刷起来流畅，体验高级。"],
-["安全 · 体验","文件上传是漏洞重灾区，也容易传失败。定好直传取舍、类型大小校验、存储权限和重试。收益：安全又好用。"],
-["性能 · 稳定","乱加缓存会带来不一致和穿透雪崩。先证明需要缓存，再设计key、过期和防护并监控命中率。收益：快且稳，不过度设计。"],
-["体验 · 视觉","动效乱加又卡又廉价。定转场、入场、反馈的时长缓动和禁用场景。收益：有高级感，还不拖性能。"],
-["效率 · 定位","功能太多迟迟不上线，验证不了价值。裁剪到能验证核心功能的最小集，延后项说明理由。收益：早上线，早拿真实数据。"],
-["稳定 · 效率","偶现Bug复现不了，只能干瞪眼。设计日志埋点和上下文记录，逐个排除竞态、缓存、时区、弱网。收益：问题可定位，不靠运气。"],
-["质量 · 稳定","接口改了没人知道，前端上线才爆。覆盖正常、非法、越权、重复和并发用例并接入CI。收益：接口稳定，改动有报警。"],
-["安全 · 合规","注入、越权、泄露上线就是事故。逐项检查并给风险示例和修复代码。收益：防攻击，保护用户数据。"],
-["稳定 · 安全","手工部署密钥、日志、备份全乱套。定守护、代理HTTPS、环境变量、监控和回滚，费用先确认。收益：上线稳，出事能恢复。"],
-["性能 · 体验","小程序启动慢、页面卡，用户直接划走。分包、优化setData、压缩图片、长列表和首屏预取，并测量对比。收益：打开快，滑动顺。"],
-["维护 · 效率","代码越改越难维护，最后没人敢碰。盘点技术债按风险排序，小步清理可验证。收益：渐进变好，不停工重构。"],
-["质量 · 体验","模拟器正常不等于真机可用。逐项验机型、弱网、权限、键盘、安全区和后台恢复。收益：真实用户手里不出洋相。"],
-["规划 · 效率","没路线边做边乱，阶段目标全模糊。先分阶段定目标、产出、验收和风险，确认后再推进。收益：全局可控，不跑偏。"],
-["体验 · 质量","表单填错才知道、重复提交、失败丢内容，最伤转化。做好校验提示、防重、草稿和失败保留。收益：填得顺，提交成功率高。"],
-["体验 · 增长","乱推消息会被用户关掉通知。定场景文案、权限时机、站内兜底和防打扰策略。收益：触达有效，不惹人烦。"],
-["数据 · 稳定","丢了数据才想备份，备份了恢复不了更惨。定频率、保留、存放和恢复演练，并验证可用。收益：数据真安全。"],
-["体验 · 留存","空页面什么都不说，用户直接流失。设计首次、为空、无结果、网络错误四种状态和三步引导。收益：用户知道下一步，留存更好。"],
-["效率 · 质量","每次改动手工测核心流程，又慢又漏。选核心用例自动化，失败有截图日志，接入CI。收益：持续保障，发布更勤。"],
-["性能 · 体验","图片大加载慢、流量贵、首屏白。按格式尺寸下发、懒加载、占位、CDN和预加载并量化对比。收益：加载快一半，体验明显提升。"],
-["增长 · 合规","乱收费伤体验还可能违规。划分免费付费、定价和付费墙时机，结合平台抽成小范围验证。收益：赚钱稳，不赶走用户。"],
-["稳定 · 风险","线上出事一慌，损失越扩越大。按止血、影响确认、沟通、定位、修复、复盘顺序执行。收益：损失最小，恢复最快。"],
-["合规 · 安全","依赖过时有漏洞，许可证不许商用都是雷。逐项查版本、漏洞、许可证和维护活跃度。收益：合规安全，升级有计划。"],
-["增长 · 合规","上架资料随便做，转化低还容易被拒。准备名称、关键词、描述、截图和审核备注。收益：过审顺利，下载转化更好。"],
-["维护 · 协作","没文档接手全靠猜，协作效率低。基于现有代码如实补README、接口和部署文档。收益：下一个人看得懂，少问少错。"],
-["体验 · 质量","开发者视角看不见用户卡点。以真实用户身份走首次流程，看文案、步骤和出错提示。收益：体验真好用，不只是功能能用。"],
-];
-let curCat="全部",favOnly=false,query="";
-let favs=new Set(JSON.parse(localStorage.getItem("appPromptFavs")||"[]"));
-let pack=new Set(JSON.parse(localStorage.getItem("appPromptPack")||"[]"));
-const grid=document.getElementById("grid"),chipsEl=document.getElementById("chips");
-function vars(){return{app:document.getElementById("v_app").value||"{app名称}",feature:document.getElementById("v_feature").value||"{功能}",tech:document.getElementById("v_tech").value||"{技术栈}",user:document.getElementById("v_user").value||"{目标用户}",platform:document.getElementById("v_platform").value||"{平台}"}}
-function fill(t){const v=vars();return t.replaceAll("{app}",v.app).replaceAll("{feature}",v.feature).replaceAll("{tech}",v.tech).replaceAll("{user}",v.user).replaceAll("{platform}",v.platform)}
-function save(){localStorage.setItem("appPromptFavs",JSON.stringify([...favs]));localStorage.setItem("appPromptPack",JSON.stringify([...pack]))}
-async function copyText(t,btn){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}if(btn){const o=btn.textContent;btn.textContent="已复制 ✓";setTimeout(()=>btn.textContent=o,1500)}}
-function renderChips(){chipsEl.innerHTML=["全部",...CATS].map(c=>`<button class="chip ${c===curCat?"on":""}" data-cat="${c}">${c}</button>`).join("");
-chipsEl.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{curCat=b.dataset.cat;render()})}
-function render(){renderChips();
-const list=P.map((p,i)=>({cat:p[0],title:p[1],desc:p[2],body:p[3],tags:OPT[i][0],opt:OPT[i][1],i})).filter(p=>(curCat==="全部"||p.cat===curCat)&&(!favOnly||favs.has(p.i))&&(!query||(p.cat+p.title+p.desc+p.tags+p.opt+p.body).toLowerCase().includes(query)));
-grid.innerHTML=list.map(p=>`<article class="card"><div class="cat">${p.cat} · 优化</div><h3>${p.title}</h3><div class="opt"><div class="opt-label">优化要点</div><p>${p.opt}</p><div class="tags">${p.tags.split(" · ").map(t=>`<span class="tag">${t}</span>`).join("")}</div></div><div class="prompt-label">对应提示词 ↓</div><pre>${fill(p.body).replace(/</g,"&lt;")}</pre><div class="actions"><button class="primary" data-copy="${p.i}">复制提示词</button><button class="ghost" data-pack="${p.i}">${pack.has(p.i)?"✓ 已加入组合":"加入组合"}</button><button class="ghost fav ${favs.has(p.i)?"on":""}" data-fav="${p.i}">${favs.has(p.i)?"★ 已收藏":"☆ 收藏"}</button></div></article>`).join("");
-document.getElementById("empty").hidden=list.length>0;
-grid.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText(fill(P[+b.dataset.copy][3]),b));
-grid.querySelectorAll("[data-pack]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pack;pack.has(i)?pack.delete(i):pack.add(i);save();render()});
-grid.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);save();render()});
-document.getElementById("composerInfo").textContent=`组合器：已选 ${pack.size} 条 · 共 ${P.length} 条提示词 / ${CATS.length} 个分类`;}
-["v_app","v_feature","v_tech","v_user","v_platform"].forEach(id=>document.getElementById(id).addEventListener("input",render));
-document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
-document.getElementById("favOnlyBtn").onclick=e=>{favOnly=!favOnly;e.target.textContent=favOnly?"看全部":"只看收藏";render()};
-document.getElementById("stageBtn").onclick=()=>{CATS.forEach(c=>{const i=P.findIndex(p=>p[0]===c);if(i>=0)pack.add(i)});save();render()};
-document.getElementById("clearPack").onclick=()=>{pack.clear();save();render()};
-document.getElementById("copyPack").onclick=e=>{if(!pack.size){alert("先点「加入组合」勾选几条，或点「一键勾选全流程」");return}
-const v=vars();const parts=[...pack].sort((a,b)=>a-b).map((i,n)=>`【阶段${n+1}：${P[i][0]} - ${P[i][1]}】\n${fill(P[i][3])}`);
-copyText(`# 「${v.app}」完整开发提示词包\n核心功能：${v.feature}｜技术栈：${v.tech}｜目标用户：${v.user}｜平台：${v.platform}\n\n请按以下阶段依次执行，每阶段完成并验证后再进入下一阶段，不要跳步，不要把未验证的写成已完成。\n\n`+parts.join("\n\n"),e.target)};
-render();
-</script>
+
+<nav id="bottomNav">
+  <button data-view="home" class="on"><span>⌂</span>首页</button>
+  <button data-view="library"><span>▦</span>提示词库</button>
+  <button data-view="generator"><span>✦</span>生成器</button>
+  <button data-view="fav"><span>☆</span>收藏</button>
+  <button data-view="mine"><span>◎</span>我的</button>
+</nav>
+
+<div id="detailModal" hidden><div class="modal-card" id="detailCard"></div></div>
+<div id="toast" hidden></div>
+
+<script src="data/legacy.js"></script>
+<script src="data/prompts-a.js"></script>
+<script src="data/prompts-b.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
