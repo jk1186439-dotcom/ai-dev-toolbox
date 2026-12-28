@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI开发工具箱 · MCP导航站</title>
+<meta name="description" content="16个AI开发与MCP工具的实测导航：已接入验证、安装状态、授权需求与官方仓库链接。">
+<style>
+:root{--blue:#1677FF;--deep:#0958D9;--bg:#F5F8FF;--card:#fff;--ink:#16233a;--mut:#5b6b82;--line:#e3ebf7;--green:#12a150;--amber:#d97706;--gray:#8a94a6;--purple:#7c3aed;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+header{padding:48px 0 8px}
+.eyebrow{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.18em}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}
+h1 span{color:var(--blue)}
+.sub{color:var(--mut);font-size:16px;line-height:1.7;max-width:680px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:118px}
+.stat b{font-size:26px;color:var(--deep);display:block}
+.stat i{font-style:normal;color:var(--mut);font-size:13px}
+.toolbar{position:sticky;top:0;background:rgba(245,248,255,.92);backdrop-filter:blur(8px);padding:16px 0 12px;z-index:5}
+.search{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:#fff;outline:none}
+.search:focus{border-color:var(--blue)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;color:var(--mut)}
+.fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+h2{font-size:22px;margin:36px 0 6px}
+.h2sub{color:var(--mut);font-size:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,119,255,.12)}
+.card h3{font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;color:#fff;white-space:nowrap}
+.b-ok{background:var(--green)}.b-inst{background:var(--amber)}.b-spec{background:var(--purple)}.b-auth{background:var(--red)}.b-key{background:#b45309}.b-ref{background:var(--gray)}
+.cat{font-size:12px;color:var(--blue);background:#E6F4FF;border-radius:6px;padding:2px 8px;font-weight:600}
+.card p{color:var(--mut);font-size:14px;line-height:1.65;flex:1}
+.meta{font-size:13px;color:var(--mut);line-height:1.6;border-top:1px dashed var(--line);padding-top:10px}
+.meta b{color:var(--ink);font-weight:600}
+.card a{color:var(--blue);text-decoration:none;font-weight:600;font-size:14px}
+.card a:hover{text-decoration:underline}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#E6F4FF;color:var(--deep)}
+tr:last-child td{border-bottom:none}
+code{background:#eef4ff;border-radius:6px;padding:1px 6px;font-size:13px;word-break:break-all}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.cap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6}
+.cap b{display:block;font-size:15px}
+.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}.part{color:var(--amber);font-weight:700}
+.note{background:#fff8e6;border:1px solid #f3dfae;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.7;color:#7a5b12}
+footer{color:var(--mut);font-size:13px;margin-top:48px;line-height:1.8}
+.empty{display:none;color:var(--mut);padding:32px 0;text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.stat{min-width:calc(50% - 6px)}table{font-size:13px}th,td{padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="eyebrow">MCP · AI DEV TOOLS</div>
+<h1>AI开发工具箱<br><span>MCP 导航站</span></h1>
+<p class="sub">16 个 GitHub 热门 AI 开发与 MCP 工具的实测整合：哪些已经接入验证、哪些装了待测、哪些等授权、哪些只需学习方法。所有状态来自 2026-12-28 实际调用测试，不虚构。</p>
+<div class="stats">
+<div class="stat"><b>16</b><i>研究项目</i></div>
+<div class="stat"><b>6</b><i>已接入并验证</i></div>
+<div class="stat"><b>2</b><i>已安装待验证</i></div>
+<div class="stat"><b>3</b><i>等待授权</i></div>
+<div class="stat"><b>3563</b><i>第三方 Skills</i></div>
+</div>
+</header>
+
+<div class="toolbar">
+<input class="search" id="q" type="search" placeholder="搜索工具名、用途、分类…">
+<div class="filters" id="filters"></div>
+</div>
+
+<h2>工具目录</h2>
+<p class="h2sub">点击卡片链接直达官方仓库。本站只做导航与实测记录，不复制各项目代码。</p>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">没有匹配的工具，换个关键词试试。</div>
+
+<h2>远程 MCP 服务</h2>
+<p class="h2sub">Streamable HTTP 服务实测结果：无鉴权的三个已直接接入，三个需 OAuth 授权。</p>
+<table>
+<tr><th>服务</th><th>地址</th><th>鉴权</th><th>实测</th></tr>
+<tr><td>Context7</td><td><code>mcp.context7.com/mcp</code></td><td>无</td><td class="yes">✅ 查 React 文档返回真实片段</td></tr>
+<tr><td>DeepWiki</td><td><code>mcp.deepwiki.com/mcp</code></td><td>无</td><td class="yes">✅ 查 facebook/react 答中文件路径</td></tr>
+<tr><td>Microsoft Learn</td><td><code>learn.microsoft.com/api/mcp</code></td><td>无</td><td class="yes">✅ WinUI 3 搜索返回 10 条</td></tr>
+<tr><td>GitHub MCP</td><td><code>api.githubcopilot.com/mcp/</code></td><td>OAuth / PAT</td><td class="part">⏳ 401，等待授权</td></tr>
+<tr><td>Figma MCP</td><td><code>mcp.figma.com/mcp</code></td><td>OAuth</td><td class="part">⏳ 401，等待授权</td></tr>
+<tr><td>Sentry MCP</td><td><code>mcp.sentry.dev/mcp</code></td><td>OAuth / token</td><td class="part">⏳ 403，等待授权</td></tr>
+</table>
+
+<h2>环境能力 10 项</h2>
+<p class="h2sub">当前 AI 助手环境（云端 VM + 用户 Windows PC）的实际能力边界。</p>
+<div class="caps" id="caps"></div>
+
+<h2>接入方法说明</h2>
+<p class="h2sub">自定义 MCP 的两种接入形态。</p>
+<div class="grid">
+<div class="card"><h3>远程 HTTP MCP</h3><p>Streamable HTTP 协议，客户端发 JSON-RPC initialize → tools/list → tools/call，带 Mcp-Session-Id。无鉴权服务可直接调用；OAuth 服务走安全凭据页授权，密钥不进聊天。</p><div class="meta"><b>适用</b> Context7 / DeepWiki / Microsoft Learn / GitHub / Figma / Sentry</div></div>
+<div class="card"><h3>本地 STDIO MCP</h3><p>npm 包以子进程运行，标准输入输出传 JSON-RPC。独立目录安装并 pin 版本，文件类工具限定目录、只读优先。</p><div class="meta"><b>适用</b> Sequential Thinking / Memory / Filesystem / Playwright</div></div>
+<div class="card"><h3>安全原则</h3><p>只 allowlist 已审查的只读工具；服务器新增工具默认拦截；不跟随重定向、不自动重试写操作；不公开本机调试端口；不上传私人代码与密钥。</p><div class="meta"><b>验证标准</b> 实际调用成功才算接入，下载成功不算</div></div>
+</div>
+
+<h2>微信小程序开发增强</h2>
+<p class="h2sub">校易集 CampusGo 的自动化工作流要点。</p>
+<div class="note">官方微信开发者工具 CLI 在用户 PC 上，云端调不了；当前流程是：云端直接改 PC 项目文件（WXML/WXSS/JSON）→ 开发者工具自动编译 → 截图读模拟器与控制台 → 迭代修复。JS 文件需在编辑器前台操作。annopick 的小程序 MCP 含 upload/login 等高权限且无许可证，仅作参考未引入；KLKRL 指南的服务端口方法已融入工作流文档。</div>
+
+<footer>
+数据来源：2026-12-28 实测记录 MUSE_CAPABILITIES.md。各项目版权归其作者，许可证见各自仓库；本站为原创导航页，MIT 许可。<br>
+AI开发工具箱 · 由 Muse 整理发布
+</footer>
+</div>
+
+<script>
+const TOOLS=[
+{n:"Context7",u:"https://github.com/upstash/context7",c:"文档查询",s:"ok",sl:"已接入验证",d:"按库名查最新官方文档片段，写代码前先查 API，避免用过时写法。",m:"<b>接入</b> 远程HTTP无鉴权 · server v4.9.20<br><b>实测</b> resolve react 后 query-docs 返回 useEffect cleanup 片段"},
+{n:"GitHub MCP Server",u:"https://github.com/github/github-mcp-server",c:"代码托管",s:"auth",sl:"等待授权",d:"官方 GitHub MCP：仓库、Issue、PR、代码搜索。远程服务需 OAuth 或 PAT。",m:"<b>接入</b> api.githubcopilot.com/mcp/<br><b>实测</b> 401，授权后只放行只读工具"},
+{n:"Sequential Thinking",u:"https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",c:"深度思考",s:"ok",sl:"已接入验证",d:"官方分步思考服务器，复杂问题拆步推理、可修正回溯。",m:"<b>接入</b> 本地STDIO npm 2.2.2<br><b>实测</b> 调用成功 thoughtNumber=1"},
+{n:"Superpowers",u:"https://github.com/obra/superpowers",c:"开发规范",s:"spec",sl:"已融入规范",d:"任务规划、系统性调试、TDD、代码审查、完成前验证的工作方法集（MIT）。",m:"<b>状态</b> 方法本地化进开发规范+skill<br><b>说明</b> 未装原插件，不虚构"},
+{n:"微信小程序 MCP",u:"https://github.com/annopick/wechat-miniprogram-mcp",c:"小程序",s:"ref",sl:"仅参考",d:"社区小程序自动化 MCP，含 upload/login/evaluate 高权限操作。",m:"<b>状态</b> 0★ 无LICENSE，仅参考未引入<br><b>原因</b> 高权限+许可证缺失"},
+{n:"小程序 CLI 自动化指南",u:"https://github.com/KLKRL/wechat-miniprogram-cli-automation-guide",c:"小程序",s:"spec",sl:"已融入规范",d:"微信开发者工具 CLI 与服务端口自动化通道指南（MIT）。",m:"<b>状态</b> 方法进校易集自动化工作流<br><b>限制</b> CLI 在 PC，云端调不了"},
+{n:"Playwright MCP",u:"https://github.com/microsoft/playwright-mcp",c:"浏览器自动化",s:"inst",sl:"已安装未验证",d:"微软官方浏览器自动化 MCP，页面操作与断言。",m:"<b>接入</b> @playwright/mcp@0.0.88<br><b>实测</b> 能列25工具，沙盒外网导航不通"},
+{n:"Chrome DevTools MCP",u:"https://github.com/ChromeDevTools/chrome-devtools-mcp",c:"浏览器调试",s:"inst",sl:"已安装未验证",d:"Chrome 官方 DevTools MCP：性能、网络、控制台检查。",m:"<b>接入</b> chrome-devtools-mcp@1.17.0<br><b>实测</b> 能列38工具；启用需关统计外发"},
+{n:"UI UX Pro Max",u:"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",c:"UI设计",s:"spec",sl:"已融入规范",d:"设计系统技能：配色、字体、布局、组件与响应式方法（MIT）。",m:"<b>状态</b> 方法进开发增强规范<br><b>说明</b> 未装原CLI"},
+{n:"Figma MCP",u:"https://github.com/figma/mcp-server-guide",c:"UI设计",s:"auth",sl:"等待授权",d:"Figma 官方 MCP，把设计稿上下文给 AI 生成代码。",m:"<b>接入</b> mcp.figma.com/mcp OAuth<br><b>实测</b> 401；免费席位每月6次读调用"},
+{n:"Memory MCP",u:"https://github.com/modelcontextprotocol/servers/tree/main/src/memory",c:"长期记忆",s:"ok",sl:"已接入验证",d:"官方知识图谱记忆服务器，实体与关系本地存储。",m:"<b>接入</b> 本地STDIO npm 2.2.4<br><b>实测</b> 写实体后读回一致"},
+{n:"Filesystem MCP",u:"https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",c:"文件系统",s:"ok",sl:"已接入验证",d:"官方文件系统服务器，限定目录读写。",m:"<b>接入</b> 本地STDIO npm 2.6.0 只读限定<br><b>实测</b> 越界读 /etc/hosts 被拒"},
+{n:"DeepWiki Open",u:"https://github.com/AsyncFuncAI/deepwiki-open",c:"仓库问答",s:"key",sl:"需要API密钥",d:"DeepWiki 开源自托管版，仓库自动生成 Wiki 并问答。",m:"<b>状态</b> 自托管需大模型密钥，未接入<br><b>替代</b> 远程 DeepWiki 已验证可用"},
+{n:"Microsoft Learn MCP",u:"https://github.com/MicrosoftDocs/mcp",c:"文档查询",s:"ok",sl:"已接入验证",d:"微软官方文档 MCP：Windows、.NET、Azure 文档搜索与代码示例。",m:"<b>接入</b> learn.microsoft.com/api/mcp 无鉴权<br><b>实测</b> WinUI 3 搜索返回10条"},
+{n:"Sentry MCP",u:"https://github.com/getsentry/toolkit",c:"错误监控",s:"auth",sl:"等待授权",d:"Sentry 官方工具集与 MCP，查线上错误与性能问题。",m:"<b>接入</b> mcp.sentry.dev/mcp OAuth<br><b>实测</b> 403；无Sentry项目暂无价值"},
+{n:"Firecrawl MCP",u:"https://github.com/firecrawl/firecrawl-mcp-server",c:"网页抓取",s:"key",sl:"需要API密钥",d:"网页抓取转 Markdown、站点爬取与搜索。免费层限流，全功能需 key。",m:"<b>状态</b> 未接入<br><b>替代</b> 已有浏览器抓取工具"}
+];
+const CAPS=[
+["自定义 MCP","yes","✅ CLI 客户端形态接入"],
+["远程 HTTP MCP","yes","✅ Streamable HTTP 实测通"],
+["本地 STDIO MCP","yes","✅ 云端子进程实测通"],
+["本机 PowerShell","no","❌ PC 终端不可达，云端 bash 可"],
+["Node.js","yes","✅ 云端 v24，PC 未装"],
+["npm 开发工具","yes","✅ 云端独立目录 pin 版本"],
+["微信开发者工具 CLI","part","⚠️ PC 有 cli.bat，云端调不了"],
+["第三方 Skills","yes","✅ 3563 个已装，不运行脚本"],
+["长期项目记忆","yes","✅ 记忆文件+项目维护文档"],
+["读模拟器/控制台","part","⚠️ 截图可读，需窗口前台"]
+];
+const FILTERS=[["all","全部"],["ok","已接入验证"],["inst","已安装未验证"],["spec","已融入规范"],["auth","等待授权"],["key","需要API密钥"],["ref","仅参考"]];
+let cur="all";
+const grid=document.getElementById("grid"),empty=document.getElementById("empty"),q=document.getElementById("q");
+function render(){
+ const kw=q.value.trim().toLowerCase();
+ const list=TOOLS.filter(t=>(cur==="all"||t.s===cur)&&(!kw||(t.n+t.c+t.d).toLowerCase().includes(kw)));
+ grid.innerHTML=list.map(t=>`<article class="card"><h3>${t.n}<span class="badge b-${t.s}">${t.sl}</span></h3><div><span class="cat">${t.c}</span></div><p>${t.d}</p><div class="meta">${t.m}</div><a href="${t.u}" target="_blank" rel="noopener">官方仓库 ↗</a></article>`).join("");
+ empty.style.display=list.length?"none":"block";
+}
+const fb=document.getElementById("filters");
+fb.innerHTML=FILTERS.map(([k,v])=>`<button class="fbtn${k==="all"?" on":""}" data-k="${k}">${v}</button>`).join("");
+fb.addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;cur=b.dataset.k;fb.querySelectorAll(".fbtn").forEach(x=>x.classList.toggle("on",x===b));render();});
+q.addEventListener("input",render);
+document.getElementById("caps").innerHTML=CAPS.map(([n,c,t])=>`<div class="cap"><b>${n}</b><span class="${c}">${t}</span></div>`).join("");
+render();
+</script>
+</body>
+</html>
