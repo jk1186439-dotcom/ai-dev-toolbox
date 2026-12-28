@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Dev Toolbox V2.0 · AI开发提示词与指令生成工作台</title>
 <meta name="description" content="面向AI编程用户、独立开发者与零基础用户的开发提示词工作台：口语需求生成指令、提示词库、组合器、场景套餐、动效演示，本地运行无需登录。">
-<link rel="stylesheet" href="app.css?v=20261228b">
-<link rel="stylesheet" href="motion.css?v=20261228b">
+<link rel="stylesheet" href="app.css?v=20261228c">
+<link rel="stylesheet" href="motion.css?v=20261228c">
 </head>
 <body>
 <header id="topbar">
@@ -80,8 +80,15 @@
   <!-- 动效 -->
   <section class="view" id="view-motion" hidden>
     <h2 class="sec-title">可视化动效专区</h2>
-    <p class="muted">每个效果都是真实可操作演示，含优化前后对比、参数、适用范围、实现说明与对应提示词。更多灵感见 <a href="https://jk1186439-dotcom.github.io/motionlab/" target="_blank" rel="noopener">MotionLab ↗</a></p>
+    <p class="muted">共 <b>1000 种</b>真实可操作演示：20 个精品置顶 + 20 效果族 × 49 参数变体（时长/缓动/方向/幅度/颜色/形状各不相同），每种可点击触发、复制提示词、加入组合。更多灵感见 <a href="https://jk1186439-dotcom.github.io/motionlab/" target="_blank" rel="noopener">MotionLab ↗</a></p>
+    <div class="motion-toolbar">
+      <input type="search" id="motionSearch" placeholder="搜索动效：如 弹性 / 抽屉 / 320ms / 玫红">
+      <select id="motionFamily"><option value="">全部效果族（1000）</option><option value="精品">★ 精品 20</option></select>
+      <span class="motion-count" id="motionCount"></span>
+    </div>
     <div class="motion-grid" id="motionGrid"></div>
+    <button class="primary motion-more" id="motionMore" hidden>加载更多（每次 50 种）</button>
+    <div id="motionSentinel"></div>
   </section>
 
   <section class="view" id="view-fav" hidden>
@@ -109,7 +116,8 @@
 <script src="data/legacy.js"></script>
 <script src="data/prompts-a.js"></script>
 <script src="data/prompts-b.js"></script>
-<script src="motion.js?v=20261228b"></script>
-<script src="app.js?v=20261228b"></script>
+<script src="motion.js?v=20261228c"></script>
+<script src="motion1000.js?v=20261228c"></script>
+<script src="app.js?v=20261228c"></script>
 </body>
 </html>

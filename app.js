@@ -100,7 +100,7 @@ const EXAMPLES=["我想让小程序更加丝滑","我的网站看着很廉价","
 $("#heroChips").innerHTML=EXAMPLES.map(e=>`<button>${e}</button>`).join("");
 $$("#heroChips button").forEach(b=>b.onclick=()=>{$("#heroInput").value=b.textContent;generate(b.textContent)});
 $("#heroGo").onclick=()=>generate($("#heroInput").value);
-$("#stats").innerHTML=`<div><b>${ALL.length}</b><span>条提示词</span></div><div><b>8</b><span>大分类</span></div><div><b>20</b><span>场景套餐</span></div><div><b>20</b><span>动效演示</span></div><div><b>5</b><span>详细程度</span></div>`;
+$("#stats").innerHTML=`<div><b>${ALL.length}</b><span>条提示词</span></div><div><b>8</b><span>大分类</span></div><div><b>20</b><span>场景套餐</span></div><div><b>1000</b><span>动效演示</span></div><div><b>5</b><span>详细程度</span></div>`;
 $("#catGrid").innerHTML=CATS.map(c=>{
   const n=ALL.filter(p=>p.cat===c).length;
   const subs=[...new Set(ALL.filter(p=>p.cat===c).map(p=>p.sub))].slice(0,4).join(" · ");
@@ -414,25 +414,57 @@ function renderProjects(){
     proj[inp.dataset.proj]=inp.value;store.set("v2_projects",projects);renderComposer();
   });
 }
-/* 动效专区 */
-let motionRendered=false;
+/* 动效专区：20精品 + 980参数化变体 = 1000，分页懒加载每次50 */
+let motionState={shown:50,q:"",fam:"",bound:false};
+function motionAll(){
+  const prem=(window.MOTION_DEMOS||[]).map(d=>Object.assign({},d,{family:"精品",premium:true}));
+  return prem.concat(window.MOTION_VARIANTS||[]);
+}
+function motionFiltered(){
+  const q=motionState.q.trim().toLowerCase();
+  return motionAll().filter(d=>{
+    if(motionState.fam&&d.family!==motionState.fam)return false;
+    if(!q)return true;
+    return (d.name+" "+d.family+" "+d.desc+" "+d.params+" "+d.scope).toLowerCase().includes(q);
+  });
+}
 function renderMotion(){
-  if(motionRendered)return;motionRendered=true;
-  const demos=window.MOTION_DEMOS||[];
-  $("#motionGrid").innerHTML=demos.map(d=>`<div class="card motion-card" data-mid="${d.id}">
-    <h3>${esc(d.name)}</h3><p class="muted">${esc(d.desc)}</p>
+  const sel=$("#motionFamily");
+  if(sel&&sel.options.length<=2&&(window.MOTION_FAMILIES||[]).length){
+    window.MOTION_FAMILIES.forEach(f=>{const o=document.createElement("option");o.value=f;o.textContent=f+"（49）";sel.appendChild(o)});
+  }
+  if(!motionState.bound){
+    motionState.bound=true;
+    const si=$("#motionSearch"),more=$("#motionMore");
+    if(si)si.oninput=()=>{motionState.q=si.value;motionState.shown=50;renderMotion()};
+    if(sel)sel.onchange=()=>{motionState.fam=sel.value;motionState.shown=50;renderMotion()};
+    if(more)more.onclick=()=>{motionState.shown+=50;renderMotion()};
+    const sen=$("#motionSentinel");
+    if(sen&&window.IntersectionObserver){
+      new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!$("#view-motion").hidden&&motionFiltered().length>motionState.shown){motionState.shown+=50;renderMotion()}})},{rootMargin:"600px"}).observe(sen);
+    }
+  }
+  const list=motionFiltered(),slice=list.slice(0,motionState.shown);
+  $("#motionCount").textContent="共 "+list.length+" 种 · 已显示 "+slice.length;
+  $("#motionGrid").innerHTML=slice.map(d=>`<div class="card motion-card" data-mid="${d.id}">
+    <h3>${d.premium?"★ ":""}${esc(d.name)}</h3><p class="muted">${esc(d.desc)}</p>
     <div class="md-stage">${d.demoHTML}</div>
     <div class="opt"><p><b>优化前</b> ${esc(d.before)}</p><p><b>优化后</b> ${esc(d.after)}</p>
     <p><b>参数</b> ${esc(d.params)}</p><p><b>适用</b> ${esc(d.scope)}</p><p><b>实现</b> ${esc(d.impl)}</p></div>
     <pre>${esc(fill(d.prompt))}</pre>
     <div class="actions"><button class="primary" data-mact="copy">复制提示词</button><button class="ghost" data-mact="pack">加入组合</button></div>
-  </div>`).join("")||'<p class="empty">动效演示加载中…</p>';
-  demos.forEach(d=>{try{window.MotionInit&&window.MotionInit[d.id]&&window.MotionInit[d.id](document.querySelector(`[data-mid="${d.id}"] .md-stage`))}catch(e){console.warn(d.id,e)}});
-  $$("#motionGrid .motion-card").forEach(card=>{
-    const d=demos.find(x=>x.id===card.dataset.mid);
+  </div>`).join("")||'<p class="empty">没有匹配的动效，换个关键词试试。</p>';
+  const more=$("#motionMore");if(more)more.hidden=list.length<=motionState.shown;
+  slice.forEach(d=>{
+    const card=document.querySelector(`[data-mid="${d.id}"]`);
+    if(!card)return;
+    try{
+      if(d.premium){window.MotionInit&&window.MotionInit[d.id]&&window.MotionInit[d.id](card.querySelector(".md-stage"))}
+      else{window.MotionVariantInit&&window.MotionVariantInit(card.querySelector(".mv-stage"),d)}
+    }catch(e){console.warn(d.id,e)}
     card.querySelector('[data-mact="copy"]').onclick=e=>copyText(fill(d.prompt),e.target);
     card.querySelector('[data-mact="pack"]').onclick=()=>{
-      const terms=expandQuery(d.name+" 动效");
+      const terms=expandQuery(d.family+" 动效 "+d.name);
       const best=ALL.map(p=>({p,s:score(p,terms)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s)[0];
       if(best&&!pack.some(x=>x.id===best.p.id))pack.push({id:best.p.id,prio:2});
       saveState();renderComposer();toast("已把对应动效提示词加入组合");
