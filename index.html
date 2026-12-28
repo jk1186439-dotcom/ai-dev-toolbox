@@ -3,162 +3,840 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI开发工具箱 · MCP导航站</title>
-<meta name="description" content="16个AI开发与MCP工具的实测导航：已接入验证、安装状态、授权需求与官方仓库链接。">
+<title>AI开发工作台</title>
+<meta name="description" content="原创单页工作台：深度思考清单、开发规范、UI配色、文档查询、小程序工作流、浏览器测试、记忆模板与工具状态。">
 <style>
-:root{--blue:#1677FF;--deep:#0958D9;--bg:#F5F8FF;--card:#fff;--ink:#16233a;--mut:#5b6b82;--line:#e3ebf7;--green:#12a150;--amber:#d97706;--gray:#8a94a6;--purple:#7c3aed;--red:#dc2626}
+:root{--blue:#1677FF;--deep:#0958D9;--bg:#F5F8FF;--card:#fff;--ink:#16233a;--mut:#5b6b82;--line:#dbe7f7;--soft:#E6F4FF;--green:#12a150;--amber:#d97706;--red:#dc2626;--purple:#7c3aed}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
-header{padding:48px 0 8px}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+header{padding:40px 0 18px}
 .eyebrow{color:var(--blue);font-weight:700;font-size:13px;letter-spacing:.18em}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.15;margin:8px 0}
 h1 span{color:var(--blue)}
-.sub{color:var(--mut);font-size:16px;line-height:1.7;max-width:680px}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 6px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:118px}
-.stat b{font-size:26px;color:var(--deep);display:block}
+.sub{color:var(--mut);max-width:720px}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(245,248,255,.94);backdrop-filter:blur(8px);padding:12px 0;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:8px}
+.search{flex:1;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:#fff;outline:none;min-width:0}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.navbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer;color:var(--mut);min-height:40px}
+.navbtn.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
+#searchHits{display:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+#searchHits button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--ink)}
+#searchHits button:hover{background:var(--soft)}
+#searchHits small{color:var(--mut)}
+section.panel{display:none;padding-top:28px}
+section.panel.on{display:block}
+h2{font-size:24px;margin-bottom:6px}
+.h2sub{color:var(--mut);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.card h3{font-size:17px;margin-bottom:10px}
+label.fl{display:block;font-size:13px;font-weight:700;color:var(--deep);margin:12px 0 6px}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:#fff;outline:none;font-family:inherit}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+textarea{min-height:120px;resize:vertical;line-height:1.65}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;margin-top:14px}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.sm{padding:7px 14px;font-size:13px;min-height:36px;margin-top:0}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.checks{list-style:none;margin-top:6px}
+.checks li{border-bottom:1px dashed var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks label{display:flex;gap:11px;align-items:flex-start;padding:11px 4px;cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex:none;cursor:pointer}
+.checks .done{color:var(--mut);text-decoration:line-through}
+.checks small{display:block;color:var(--mut);font-size:13px;text-decoration:none}
+.progress{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;width:0;background:var(--blue);border-radius:999px;transition:width .25s}
+.ptext{font-size:13px;color:var(--mut)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:16px;padding:13px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"展开 ▾";float:right;color:var(--blue);font-size:13px;font-weight:600}
+details[open] summary::after{content:"收起 ▴"}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;margin-bottom:16px}
+th,td{padding:11px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);color:var(--deep)}
+tr:last-child td{border-bottom:0}
+code{background:#eef4ff;border-radius:6px;padding:1px 6px;font-size:13px;word-break:break-all;font-family:ui-monospace,Consolas,monospace}
+.tablewrap{overflow-x:auto}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stylebtn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;cursor:pointer;text-align:left;font-size:14px;font-weight:700;color:var(--ink)}
+.stylebtn.on{border-color:var(--blue)}
+.stylebtn .dots{display:flex;gap:5px;margin-top:8px}
+.stylebtn .dots i{width:22px;height:22px;border-radius:7px;border:1px solid rgba(0,0,0,.08)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;font-family:inherit}
+.sw i{display:block;height:52px}
+.sw span{display:block;padding:8px 11px;font-size:13px;color:var(--ink)}
+.sw b{display:block;font-size:14px}
+.preview{border:1px solid var(--line);border-radius:18px;padding:22px;transition:background .2s}
+.pv-card{border-radius:14px;padding:18px;margin-top:14px;box-shadow:0 8px 22px rgba(22,35,58,.08)}
+.pv-btn{border:0;border-radius:10px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.pv-btn2{border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer;min-height:44px;background:transparent}
+.pv-input{width:100%;border-radius:10px;padding:11px 12px;font-size:15px;margin-top:12px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{font-size:28px;color:var(--deep);display:block;line-height:1.2}
 .stat i{font-style:normal;color:var(--mut);font-size:13px}
-.toolbar{position:sticky;top:0;background:rgba(245,248,255,.92);backdrop-filter:blur(8px);padding:16px 0 12px;z-index:5}
-.search{width:100%;height:48px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:16px;background:#fff;outline:none}
-.search:focus{border-color:var(--blue)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.fbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;color:var(--mut)}
-.fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:700}
-h2{font-size:22px;margin:36px 0 6px}
-.h2sub{color:var(--mut);font-size:14px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(22,119,255,.12)}
-.card h3{font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;color:#fff;white-space:nowrap}
-.b-ok{background:var(--green)}.b-inst{background:var(--amber)}.b-spec{background:var(--purple)}.b-auth{background:var(--red)}.b-key{background:#b45309}.b-ref{background:var(--gray)}
-.cat{font-size:12px;color:var(--blue);background:#E6F4FF;border-radius:6px;padding:2px 8px;font-weight:600}
-.card p{color:var(--mut);font-size:14px;line-height:1.65;flex:1}
-.meta{font-size:13px;color:var(--mut);line-height:1.6;border-top:1px dashed var(--line);padding-top:10px}
-.meta b{color:var(--ink);font-weight:600}
-.card a{color:var(--blue);text-decoration:none;font-weight:600;font-size:14px}
-.card a:hover{text-decoration:underline}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#E6F4FF;color:var(--deep)}
-tr:last-child td{border-bottom:none}
-code{background:#eef4ff;border-radius:6px;padding:1px 6px;font-size:13px;word-break:break-all}
-.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.cap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6}
-.cap b{display:block;font-size:15px}
-.yes{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}.part{color:var(--amber);font-weight:700}
-.note{background:#fff8e6;border:1px solid #f3dfae;border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.7;color:#7a5b12}
-footer{color:var(--mut);font-size:13px;margin-top:48px;line-height:1.8}
-.empty{display:none;color:var(--mut);padding:32px 0;text-align:center}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.stat{min-width:calc(50% - 6px)}table{font-size:13px}th,td{padding:10px}}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;border-radius:999px;padding:6px 13px;background:var(--soft);color:var(--deep);font-weight:600}
+.pill.warn{background:#fff4e0;color:#9a5b06}
+.pill.bad{background:#ffe9e9;color:#b91c1c}
+.note{background:#fff8e6;border:1px solid #f3dfae;border-radius:14px;padding:14px 16px;font-size:14px;color:#7a5b12;margin-bottom:16px}
+.out{white-space:pre-wrap;background:#0f1f3d;color:#dceaff;border-radius:14px;padding:16px;font-size:13.5px;line-height:1.7;font-family:ui-monospace,Consolas,monospace;max-height:420px;overflow:auto;margin-top:14px;display:none}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-size:14px;transition:transform .25s;z-index:50;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{color:var(--mut);font-size:12.5px;margin-top:44px;line-height:1.9;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:640px){.row{grid-template-columns:1fr}.card{padding:16px}th,td{padding:9px}table{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="eyebrow">MCP · AI DEV TOOLS</div>
-<h1>AI开发工具箱<br><span>MCP 导航站</span></h1>
-<p class="sub">16 个 GitHub 热门 AI 开发与 MCP 工具的实测整合：哪些已经接入验证、哪些装了待测、哪些等授权、哪些只需学习方法。所有状态来自 2026-12-28 实际调用测试，不虚构。</p>
-<div class="stats">
-<div class="stat"><b>16</b><i>研究项目</i></div>
-<div class="stat"><b>6</b><i>已接入并验证</i></div>
-<div class="stat"><b>2</b><i>已安装待验证</i></div>
-<div class="stat"><b>3</b><i>等待授权</i></div>
-<div class="stat"><b>3563</b><i>第三方 Skills</i></div>
-</div>
+<div class="eyebrow">AI DEV WORKBENCH</div>
+<h1>AI开发<span>工作台</span></h1>
+<p class="sub">不是导航站，是干活用的：分步思考清单、开发规范勾选、配色生成、文档查询步骤、小程序工作流、浏览器测试用例、项目记忆模板。勾选进度保存在本机浏览器。</p>
 </header>
 
-<div class="toolbar">
-<input class="search" id="q" type="search" placeholder="搜索工具名、用途、分类…">
-<div class="filters" id="filters"></div>
+<div class="topbar">
+<div class="searchrow"><input class="search" id="q" type="search" placeholder="搜索定位：如 TDD、配色、底栏、Context7、性能、模板…"></div>
+<div id="searchHits"></div>
+<nav id="nav"></nav>
 </div>
 
-<h2>工具目录</h2>
-<p class="h2sub">点击卡片链接直达官方仓库。本站只做导航与实测记录，不复制各项目代码。</p>
-<div class="grid" id="grid"></div>
-<div class="empty" id="empty">没有匹配的工具，换个关键词试试。</div>
-
-<h2>远程 MCP 服务</h2>
-<p class="h2sub">Streamable HTTP 服务实测结果：无鉴权的三个已直接接入，三个需 OAuth 授权。</p>
-<table>
-<tr><th>服务</th><th>地址</th><th>鉴权</th><th>实测</th></tr>
-<tr><td>Context7</td><td><code>mcp.context7.com/mcp</code></td><td>无</td><td class="yes">✅ 查 React 文档返回真实片段</td></tr>
-<tr><td>DeepWiki</td><td><code>mcp.deepwiki.com/mcp</code></td><td>无</td><td class="yes">✅ 查 facebook/react 答中文件路径</td></tr>
-<tr><td>Microsoft Learn</td><td><code>learn.microsoft.com/api/mcp</code></td><td>无</td><td class="yes">✅ WinUI 3 搜索返回 10 条</td></tr>
-<tr><td>GitHub MCP</td><td><code>api.githubcopilot.com/mcp/</code></td><td>OAuth / PAT</td><td class="part">⏳ 401，等待授权</td></tr>
-<tr><td>Figma MCP</td><td><code>mcp.figma.com/mcp</code></td><td>OAuth</td><td class="part">⏳ 401，等待授权</td></tr>
-<tr><td>Sentry MCP</td><td><code>mcp.sentry.dev/mcp</code></td><td>OAuth / token</td><td class="part">⏳ 403，等待授权</td></tr>
-</table>
-
-<h2>环境能力 10 项</h2>
-<p class="h2sub">当前 AI 助手环境（云端 VM + 用户 Windows PC）的实际能力边界。</p>
-<div class="caps" id="caps"></div>
-
-<h2>接入方法说明</h2>
-<p class="h2sub">自定义 MCP 的两种接入形态。</p>
-<div class="grid">
-<div class="card"><h3>远程 HTTP MCP</h3><p>Streamable HTTP 协议，客户端发 JSON-RPC initialize → tools/list → tools/call，带 Mcp-Session-Id。无鉴权服务可直接调用；OAuth 服务走安全凭据页授权，密钥不进聊天。</p><div class="meta"><b>适用</b> Context7 / DeepWiki / Microsoft Learn / GitHub / Figma / Sentry</div></div>
-<div class="card"><h3>本地 STDIO MCP</h3><p>npm 包以子进程运行，标准输入输出传 JSON-RPC。独立目录安装并 pin 版本，文件类工具限定目录、只读优先。</p><div class="meta"><b>适用</b> Sequential Thinking / Memory / Filesystem / Playwright</div></div>
-<div class="card"><h3>安全原则</h3><p>只 allowlist 已审查的只读工具；服务器新增工具默认拦截；不跟随重定向、不自动重试写操作；不公开本机调试端口；不上传私人代码与密钥。</p><div class="meta"><b>验证标准</b> 实际调用成功才算接入，下载成功不算</div></div>
+<!-- 1 深度思考 -->
+<section class="panel" id="sec-think">
+<h2>🧠 深度思考</h2>
+<p class="h2sub">输入任务、选类型，生成分步思考清单（可勾选）和一段可直接发给 AI 的指令。先想清楚，再动手。</p>
+<div class="card">
+<label class="fl" for="thinkTask">任务描述</label>
+<input type="text" id="thinkTask" placeholder="例：给校易集首页加一个分类筛选">
+<label class="fl" for="thinkType">任务类型</label>
+<select id="thinkType">
+<option value="dev">开发（新功能 / 改功能）</option>
+<option value="bug">修 Bug（报错 / 异常）</option>
+<option value="ui">UI（页面 / 样式 / 交互）</option>
+<option value="research">研究（查资料 / 选方案）</option>
+</select>
+<div class="btnrow"><button class="btn" id="thinkGen">生成思考清单</button>
+<button class="btn ghost" id="thinkCopy" style="display:none">复制 AI 指令</button></div>
+<div class="progress" id="thinkProgWrap" style="display:none"><i id="thinkProg"></i></div>
+<p class="ptext" id="thinkProgText"></p>
+<ul class="checks" id="thinkList"></ul>
+<div class="out" id="thinkOut"></div>
 </div>
+</section>
 
-<h2>微信小程序开发增强</h2>
-<p class="h2sub">校易集 CampusGo 的自动化工作流要点。</p>
-<div class="note">官方微信开发者工具 CLI 在用户 PC 上，云端调不了；当前流程是：云端直接改 PC 项目文件（WXML/WXSS/JSON）→ 开发者工具自动编译 → 截图读模拟器与控制台 → 迭代修复。JS 文件需在编辑器前台操作。annopick 的小程序 MCP 含 upload/login 等高权限且无许可证，仅作参考未引入；KLKRL 指南的服务端口方法已融入工作流文档。</div>
+<!-- 2 开发规范库 -->
+<section class="panel" id="sec-spec">
+<h2>📐 开发规范库</h2>
+<p class="h2sub">五组规范，展开逐条勾选，进度自动保存。证据优先于宣称，系统化优先于猜测，小步可回滚。</p>
+<div class="card">
+<h3>总进度</h3>
+<div class="progress"><i id="specProg"></i></div>
+<p class="ptext" id="specProgText"></p>
+<div class="btnrow"><button class="btn ghost sm" id="specReset">清空本组勾选</button></div>
+</div>
+<div id="specGroups"></div>
+</section>
+
+<!-- 3 UI 设计 -->
+<section class="panel" id="sec-ui">
+<h2>🎨 UI 设计</h2>
+<p class="h2sub">选一种风格生成整套配色：点色块复制 HEX，下方按钮 / 卡片 / 输入框实时换色预览。</p>
+<div class="styles" id="styleBtns"></div>
+<div class="swatches" id="swatches"></div>
+<div class="card">
+<h3>实时预览</h3>
+<div class="preview" id="preview"></div>
+<div class="btnrow"><button class="btn ghost" id="copyVars">复制 CSS 变量</button></div>
+</div>
+<div class="card">
+<h3>规范速查表</h3>
+<div class="tablewrap"><table>
+<tr><th>项</th><th>标准</th><th>说明</th></tr>
+<tr><td>字号阶梯</td><td>12 / 14 / 16 / 20 / 24 / 32</td><td>正文 ≥14，标题逐级放大，不随意造字号</td></tr>
+<tr><td>间距</td><td>4 / 8 的倍数</td><td>8、12、16、24、32 统一节奏</td></tr>
+<tr><td>圆角</td><td>小 8 · 中 12–16 · 大 18–24</td><td>同层级组件圆角一致</td></tr>
+<tr><td>触控面积</td><td>≥ 44px</td><td>按钮、底栏、图标点击区不小于 44×44</td></tr>
+<tr><td>对比度</td><td>正文 ≥ 4.5:1，大字 ≥ 3:1</td><td>状态不能只靠颜色区分，加文字/图标</td></tr>
+<tr><td>响应式</td><td>查 320 / 375 / 768 / 1024 / 1440</td><td>小程序重点 320–430px，不横向滚动</td></tr>
+<tr><td>动画</td><td>150–300ms，可打断</td><td>尊重 prefers-reduced-motion，最终状态正确</td></tr>
+<tr><td>反模式</td><td>emoji 当图标 · 写死颜色 · 无状态组件</td><td>颜色落变量；按钮补 hover/focus/disabled/loading</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- 4 文档查询 -->
+<section class="panel" id="sec-docs">
+<h2>📚 文档查询</h2>
+<p class="h2sub">选服务、填库名和主题，生成可复制的查询步骤。写代码前先查最新官方文档，不用过时写法。</p>
+<div class="card">
+<label class="fl" for="docSvc">查询服务</label>
+<select id="docSvc">
+<option value="context7">Context7（第三方库最新文档）</option>
+<option value="mslearn">Microsoft Learn（Windows / .NET / Azure）</option>
+<option value="deepwiki">DeepWiki（GitHub 仓库问答）</option>
+</select>
+<div class="row">
+<div><label class="fl" for="docLib">库名 / 仓库 / 产品</label>
+<input type="text" id="docLib" placeholder="例：react / facebook/react / WinUI 3"></div>
+<div><label class="fl" for="docTopic">查询主题</label>
+<input type="text" id="docTopic" placeholder="例：useEffect 清理函数写法"></div>
+</div>
+<div class="btnrow"><button class="btn" id="docGen">生成查询步骤</button>
+<button class="btn ghost" id="docCopy" style="display:none">复制步骤</button></div>
+<div class="out" id="docOut"></div>
+</div>
+<div class="card">
+<h3>常用库速查表</h3>
+<div class="tablewrap"><table>
+<tr><th>库 / 产品</th><th>推荐服务</th><th>常查主题示例</th></tr>
+<tr><td>React</td><td>Context7</td><td>Hooks、useEffect 清理、并发特性</td></tr>
+<tr><td>Vue</td><td>Context7</td><td>组合式 API、响应式、生命周期</td></tr>
+<tr><td>Next.js</td><td>Context7</td><td>App Router、服务端组件、缓存</td></tr>
+<tr><td>TypeScript</td><td>Context7</td><td>泛型、类型收窄、tsconfig</td></tr>
+<tr><td>Tailwind CSS</td><td>Context7</td><td>工具类、主题配置、响应式断点</td></tr>
+<tr><td>Windows / .NET / Azure</td><td>Microsoft Learn</td><td>WinUI 3、.NET API、Azure 服务配置</td></tr>
+<tr><td>任意 GitHub 仓库</td><td>DeepWiki</td><td>架构、入口文件、某功能实现位置</td></tr>
+<tr><td>微信小程序</td><td>官方文档 + 本工作台</td><td>组件 API、CLI 命令、常见错误表</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- 5 微信小程序 -->
+<section class="panel" id="sec-mini">
+<h2>📱 微信小程序</h2>
+<p class="h2sub">12 步工作流逐项勾选、进度保存；官方 CLI 命令与常见错误速查。</p>
+<div class="card">
+<h3>12 步工作流</h3>
+<div class="progress"><i id="miniProg"></i></div>
+<p class="ptext" id="miniProgText"></p>
+<ul class="checks" id="miniList"></ul>
+<div class="btnrow"><button class="btn ghost sm" id="miniReset">清空勾选</button></div>
+</div>
+<div class="card">
+<h3>官方 CLI 命令表</h3>
+<p class="ptext" style="margin-bottom:10px">微信开发者工具 CLI（Windows 为 <code>cli.bat</code>，macOS 为 <code>cli</code>）。参数以本机 <code>--help</code> 输出为准；upload 涉及发布，执行前必须确认。</p>
+<div class="tablewrap"><table>
+<tr><th>命令</th><th>用途</th><th>示例</th></tr>
+<tr><td><code>open</code></td><td>打开项目</td><td><code>cli open --project &lt;项目路径&gt;</code></td></tr>
+<tr><td><code>preview</code></td><td>生成预览二维码</td><td><code>cli preview --project &lt;项目路径&gt;</code></td></tr>
+<tr><td><code>auto-preview</code></td><td>自动预览（免扫码推送到已登录微信）</td><td><code>cli auto-preview --project &lt;项目路径&gt;</code></td></tr>
+<tr><td><code>upload</code></td><td>上传代码（发布前一步，需确认）</td><td><code>cli upload --project &lt;项目路径&gt; -v 版本 -d 描述</code></td></tr>
+<tr><td><code>build-npm</code></td><td>构建 npm 依赖</td><td><code>cli build-npm --project &lt;项目路径&gt;</code></td></tr>
+<tr><td><code>cache</code></td><td>清理缓存</td><td><code>cli cache --clean all</code></td></tr>
+<tr><td><code>islogin</code></td><td>检查登录状态</td><td><code>cli islogin</code></td></tr>
+</table></div>
+</div>
+<div class="card">
+<h3>常见错误表</h3>
+<div class="tablewrap"><table>
+<tr><th>现象 / 报错</th><th>根因</th><th>处理</th></tr>
+<tr><td><code>expecting token semi-colon</code></td><td>WXML 内联 style 里三元表达式或 CSS 变量写法不合法（如 <code>style="color:{{a?'red':'blue'}}"</code> 缺分号/引号冲突）</td><td>内联样式每条以分号结尾；复杂三元改到 JS 里算好再绑定；CSS 变量在 WXSS 里定义</td></tr>
+<tr><td><code>wx:key</code> 警告 / 列表错乱</td><td>wx:key 写了 <code>*this</code> 但列表项是对象，或 key 不唯一</td><td>对象列表用唯一字段名作 key（如 <code>wx:key="id"</code>）；*this 仅用于字符串/数字列表</td></tr>
+<tr><td>底栏点不动</td><td>遮罩层 <code>pointer-events</code> 挡住点击；switchTab 跳非 tabBar 页失败；缓存旧包</td><td>查覆盖层 pointer-events；tab 页用 switchTab、非 tab 页用 navigateTo；清缓存后重新编译</td></tr>
+<tr><td>顶栏颜色被改掉</td><td>JS 里 <code>wx.setNavigationBarColor</code> 覆盖了 app.json 的 theme 配置</td><td>全局搜 setNavigationBarColor，统一到一处；与页面 theme 保持一致</td></tr>
+<tr><td>页面横向滚动</td><td>元素宽度超 100vw、长文本不换行、负 margin 溢出</td><td>容器 max-width:100%；长词 word-break；逐个排查超宽元素</td></tr>
+<tr><td>组件不显示 / 报错找不到</td><td>组件缺 .js 文件，或 usingComponents 路径写错</td><td>补齐 js/json/wxml/wxss 四件套；核对相对路径与组件名</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- 6 浏览器自动化 -->
+<section class="panel" id="sec-browser">
+<h2>🌐 浏览器自动化</h2>
+<p class="h2sub">生成可复制的测试用例（冒烟 / 流程 / 性能），附性能检查清单。</p>
+<div class="card">
+<div class="row">
+<div><label class="fl" for="testType">用例类型</label>
+<select id="testType">
+<option value="smoke">冒烟测试（页面能开、核心元素在）</option>
+<option value="flow">流程测试（关键用户路径）</option>
+<option value="perf">性能测试（加载与渲染指标）</option>
+</select></div>
+<div><label class="fl" for="testTarget">页面名称 / 地址</label>
+<input type="text" id="testTarget" placeholder="例：校易集首页 / https://example.com"></div>
+</div>
+<label class="fl" for="testFocus">关注点（可选）</label>
+<input type="text" id="testFocus" placeholder="例：搜索、发布按钮、底栏切换">
+<div class="btnrow"><button class="btn" id="testGen">生成测试用例</button>
+<button class="btn ghost" id="testCopy" style="display:none">复制用例</button></div>
+<div class="out" id="testOut"></div>
+</div>
+<div class="card">
+<h3>性能检查清单</h3>
+<div class="progress"><i id="perfProg"></i></div>
+<p class="ptext" id="perfProgText"></p>
+<ul class="checks" id="perfList"></ul>
+</div>
+</section>
+
+<!-- 7 记忆规范 -->
+<section class="panel" id="sec-memory">
+<h2>🗂️ 记忆规范</h2>
+<p class="h2sub">输入项目名，生成 AGENTS / BUGS / CHANGELOG / TASKS 四份维护文档模板，可逐份复制。</p>
+<div class="card">
+<label class="fl" for="projName">项目名</label>
+<input type="text" id="projName" placeholder="例：校易集 CampusGo">
+<div class="btnrow"><button class="btn" id="tplGen">生成模板</button>
+<button class="btn ghost" id="tplCopyAll" style="display:none">复制全部四份</button></div>
+<div id="tplArea"></div>
+</div>
+<div class="card">
+<h3>目录规范表</h3>
+<div class="tablewrap"><table>
+<tr><th>文件</th><th>放什么</th><th>更新时机</th></tr>
+<tr><td><code>AGENTS.md</code></td><td>项目规则、技术栈、红线、验证方式</td><td>规则变更时；新会话开工前先读</td></tr>
+<tr><td><code>BUGS.md</code></td><td>已发现 Bug、根因、修复状态</td><td>发现/修复 Bug 时</td></tr>
+<tr><td><code>CHANGELOG.md</code></td><td>版本变更记录（测试通过后才升版本）</td><td>每次交付时</td></tr>
+<tr><td><code>TASKS.md</code></td><td>待办、进行中、已完成、阻塞项</td><td>任务状态变化时</td></tr>
+<tr><td><code>README.md</code></td><td>项目介绍、使用方法、许可</td><td>功能变化时同步</td></tr>
+<tr><td><code>TEST_REPORT.md</code></td><td>验证证据：跑了什么、结果如何</td><td>每次验证后</td></tr>
+</table></div>
+</div>
+</section>
+
+<!-- 8 工具状态 -->
+<section class="panel" id="sec-status">
+<h2>🔌 工具状态</h2>
+<p class="h2sub">2026-12-28 实测状态小结：实际调用成功才算接入，下载成功不算。</p>
+<div class="stats">
+<div class="stat"><b>6</b><i>已接入并验证</i></div>
+<div class="stat"><b>2</b><i>已安装未验证</i></div>
+<div class="stat"><b>3</b><i>融入规范（学方法）</i></div>
+<div class="stat"><b>3</b><i>等待授权</i></div>
+<div class="stat"><b>2</b><i>需 API key</i></div>
+<div class="stat"><b>3563</b><i>第三方 Skills 已装</i></div>
+</div>
+<div class="card">
+<h3>能力一览</h3>
+<div class="pills">
+<span class="pill">✅ Context7 文档查询</span>
+<span class="pill">✅ Microsoft Learn 文档</span>
+<span class="pill">✅ DeepWiki 仓库问答</span>
+<span class="pill">✅ Sequential Thinking 分步思考</span>
+<span class="pill">✅ Memory 长期记忆</span>
+<span class="pill">✅ Filesystem 限定目录文件</span>
+<span class="pill warn">⚠️ Playwright 已装待验证</span>
+<span class="pill warn">⚠️ Chrome DevTools 已装待验证</span>
+<span class="pill">📐 Superpowers 方法入规范</span>
+<span class="pill">🎨 UI UX Pro Max 方法入规范</span>
+<span class="pill">📱 小程序 CLI 方法入工作流</span>
+<span class="pill bad">⏳ GitHub MCP 等授权</span>
+<span class="pill bad">⏳ Figma MCP 等授权</span>
+<span class="pill bad">⏳ Sentry MCP 等授权</span>
+<span class="pill warn">🔑 DeepWiki 自托管需 key</span>
+<span class="pill warn">🔑 Firecrawl 需 key</span>
+</div>
+<p class="ptext" style="margin-top:12px">安全原则：只放行已审查的只读工具；密钥不进聊天与代码；不公开本机调试端口；发布/上传类操作先确认。</p>
+</div>
+</section>
 
 <footer>
-数据来源：2026-12-28 实测记录 MUSE_CAPABILITIES.md。各项目版权归其作者，许可证见各自仓库；本站为原创导航页，MIT 许可。<br>
-AI开发工具箱 · 由 Muse 整理发布
+出处与许可：本页为原创整理，未复制各项目代码；方法借鉴自 Superpowers、UI UX Pro Max、Sequential Thinking、Context7、Microsoft Learn、DeepWiki、Playwright、Chrome DevTools、Memory、Filesystem 及微信官方开发者工具 CLI 文档，各项目版权归其作者，许可证见各自仓库。本工作台以 MIT 许可发布。<br>
+AI开发工作台 · 勾选进度仅保存在本机浏览器 localStorage
 </footer>
 </div>
+<div class="toast" id="toast">已复制</div>
 
 <script>
-const TOOLS=[
-{n:"Context7",u:"https://github.com/upstash/context7",c:"文档查询",s:"ok",sl:"已接入验证",d:"按库名查最新官方文档片段，写代码前先查 API，避免用过时写法。",m:"<b>接入</b> 远程HTTP无鉴权 · server v4.9.20<br><b>实测</b> resolve react 后 query-docs 返回 useEffect cleanup 片段"},
-{n:"GitHub MCP Server",u:"https://github.com/github/github-mcp-server",c:"代码托管",s:"auth",sl:"等待授权",d:"官方 GitHub MCP：仓库、Issue、PR、代码搜索。远程服务需 OAuth 或 PAT。",m:"<b>接入</b> api.githubcopilot.com/mcp/<br><b>实测</b> 401，授权后只放行只读工具"},
-{n:"Sequential Thinking",u:"https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",c:"深度思考",s:"ok",sl:"已接入验证",d:"官方分步思考服务器，复杂问题拆步推理、可修正回溯。",m:"<b>接入</b> 本地STDIO npm 2.2.2<br><b>实测</b> 调用成功 thoughtNumber=1"},
-{n:"Superpowers",u:"https://github.com/obra/superpowers",c:"开发规范",s:"spec",sl:"已融入规范",d:"任务规划、系统性调试、TDD、代码审查、完成前验证的工作方法集（MIT）。",m:"<b>状态</b> 方法本地化进开发规范+skill<br><b>说明</b> 未装原插件，不虚构"},
-{n:"微信小程序 MCP",u:"https://github.com/annopick/wechat-miniprogram-mcp",c:"小程序",s:"ref",sl:"仅参考",d:"社区小程序自动化 MCP，含 upload/login/evaluate 高权限操作。",m:"<b>状态</b> 0★ 无LICENSE，仅参考未引入<br><b>原因</b> 高权限+许可证缺失"},
-{n:"小程序 CLI 自动化指南",u:"https://github.com/KLKRL/wechat-miniprogram-cli-automation-guide",c:"小程序",s:"spec",sl:"已融入规范",d:"微信开发者工具 CLI 与服务端口自动化通道指南（MIT）。",m:"<b>状态</b> 方法进校易集自动化工作流<br><b>限制</b> CLI 在 PC，云端调不了"},
-{n:"Playwright MCP",u:"https://github.com/microsoft/playwright-mcp",c:"浏览器自动化",s:"inst",sl:"已安装未验证",d:"微软官方浏览器自动化 MCP，页面操作与断言。",m:"<b>接入</b> @playwright/mcp@0.0.88<br><b>实测</b> 能列25工具，沙盒外网导航不通"},
-{n:"Chrome DevTools MCP",u:"https://github.com/ChromeDevTools/chrome-devtools-mcp",c:"浏览器调试",s:"inst",sl:"已安装未验证",d:"Chrome 官方 DevTools MCP：性能、网络、控制台检查。",m:"<b>接入</b> chrome-devtools-mcp@1.17.0<br><b>实测</b> 能列38工具；启用需关统计外发"},
-{n:"UI UX Pro Max",u:"https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",c:"UI设计",s:"spec",sl:"已融入规范",d:"设计系统技能：配色、字体、布局、组件与响应式方法（MIT）。",m:"<b>状态</b> 方法进开发增强规范<br><b>说明</b> 未装原CLI"},
-{n:"Figma MCP",u:"https://github.com/figma/mcp-server-guide",c:"UI设计",s:"auth",sl:"等待授权",d:"Figma 官方 MCP，把设计稿上下文给 AI 生成代码。",m:"<b>接入</b> mcp.figma.com/mcp OAuth<br><b>实测</b> 401；免费席位每月6次读调用"},
-{n:"Memory MCP",u:"https://github.com/modelcontextprotocol/servers/tree/main/src/memory",c:"长期记忆",s:"ok",sl:"已接入验证",d:"官方知识图谱记忆服务器，实体与关系本地存储。",m:"<b>接入</b> 本地STDIO npm 2.2.4<br><b>实测</b> 写实体后读回一致"},
-{n:"Filesystem MCP",u:"https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",c:"文件系统",s:"ok",sl:"已接入验证",d:"官方文件系统服务器，限定目录读写。",m:"<b>接入</b> 本地STDIO npm 2.6.0 只读限定<br><b>实测</b> 越界读 /etc/hosts 被拒"},
-{n:"DeepWiki Open",u:"https://github.com/AsyncFuncAI/deepwiki-open",c:"仓库问答",s:"key",sl:"需要API密钥",d:"DeepWiki 开源自托管版，仓库自动生成 Wiki 并问答。",m:"<b>状态</b> 自托管需大模型密钥，未接入<br><b>替代</b> 远程 DeepWiki 已验证可用"},
-{n:"Microsoft Learn MCP",u:"https://github.com/MicrosoftDocs/mcp",c:"文档查询",s:"ok",sl:"已接入验证",d:"微软官方文档 MCP：Windows、.NET、Azure 文档搜索与代码示例。",m:"<b>接入</b> learn.microsoft.com/api/mcp 无鉴权<br><b>实测</b> WinUI 3 搜索返回10条"},
-{n:"Sentry MCP",u:"https://github.com/getsentry/toolkit",c:"错误监控",s:"auth",sl:"等待授权",d:"Sentry 官方工具集与 MCP，查线上错误与性能问题。",m:"<b>接入</b> mcp.sentry.dev/mcp OAuth<br><b>实测</b> 403；无Sentry项目暂无价值"},
-{n:"Firecrawl MCP",u:"https://github.com/firecrawl/firecrawl-mcp-server",c:"网页抓取",s:"key",sl:"需要API密钥",d:"网页抓取转 Markdown、站点爬取与搜索。免费层限流，全功能需 key。",m:"<b>状态</b> 未接入<br><b>替代</b> 已有浏览器抓取工具"}
-];
-const CAPS=[
-["自定义 MCP","yes","✅ CLI 客户端形态接入"],
-["远程 HTTP MCP","yes","✅ Streamable HTTP 实测通"],
-["本地 STDIO MCP","yes","✅ 云端子进程实测通"],
-["本机 PowerShell","no","❌ PC 终端不可达，云端 bash 可"],
-["Node.js","yes","✅ 云端 v24，PC 未装"],
-["npm 开发工具","yes","✅ 云端独立目录 pin 版本"],
-["微信开发者工具 CLI","part","⚠️ PC 有 cli.bat，云端调不了"],
-["第三方 Skills","yes","✅ 3563 个已装，不运行脚本"],
-["长期项目记忆","yes","✅ 记忆文件+项目维护文档"],
-["读模拟器/控制台","part","⚠️ 截图可读，需窗口前台"]
-];
-const FILTERS=[["all","全部"],["ok","已接入验证"],["inst","已安装未验证"],["spec","已融入规范"],["auth","等待授权"],["key","需要API密钥"],["ref","仅参考"]];
-let cur="all";
-const grid=document.getElementById("grid"),empty=document.getElementById("empty"),q=document.getElementById("q");
-function render(){
- const kw=q.value.trim().toLowerCase();
- const list=TOOLS.filter(t=>(cur==="all"||t.s===cur)&&(!kw||(t.n+t.c+t.d).toLowerCase().includes(kw)));
- grid.innerHTML=list.map(t=>`<article class="card"><h3>${t.n}<span class="badge b-${t.s}">${t.sl}</span></h3><div><span class="cat">${t.c}</span></div><p>${t.d}</p><div class="meta">${t.m}</div><a href="${t.u}" target="_blank" rel="noopener">官方仓库 ↗</a></article>`).join("");
- empty.style.display=list.length?"none":"block";
+"use strict";
+var LS_KEY="ai-dev-workbench-v1";
+var store={};
+try{store=JSON.parse(localStorage.getItem(LS_KEY)||"{}");}catch(e){store={};}
+if(!store.checks)store.checks={};
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(store));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},1600);}
+function copyText(text,msg){
+  function done(){toast(msg||"已复制到剪贴板");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else{fallback();}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){toast("复制失败，请手动选中复制");}
+    document.body.removeChild(ta);
+  }
 }
-const fb=document.getElementById("filters");
-fb.innerHTML=FILTERS.map(([k,v])=>`<button class="fbtn${k==="all"?" on":""}" data-k="${k}">${v}</button>`).join("");
-fb.addEventListener("click",e=>{const b=e.target.closest(".fbtn");if(!b)return;cur=b.dataset.k;fb.querySelectorAll(".fbtn").forEach(x=>x.classList.toggle("on",x===b));render();});
-q.addEventListener("input",render);
-document.getElementById("caps").innerHTML=CAPS.map(([n,c,t])=>`<div class="cap"><b>${n}</b><span class="${c}">${t}</span></div>`).join("");
-render();
+
+/* ---------- 导航切换 + 搜索定位 ---------- */
+var SECTIONS=[
+ {id:"think",name:"🧠 深度思考",kw:"思考 任务 拆解 bug 调试 研究 指令 sequential"},
+ {id:"spec",name:"📐 开发规范",kw:"规范 规划 tdd 测试 调试 审查 验证 superpowers"},
+ {id:"ui",name:"🎨 UI设计",kw:"ui 设计 配色 颜色 风格 按钮 卡片 响应式 对比度"},
+ {id:"docs",name:"📚 文档查询",kw:"文档 context7 microsoft learn deepwiki 库 api 查询"},
+ {id:"mini",name:"📱 微信小程序",kw:"小程序 微信 cli 底栏 wx:key semi-colon 编译 上传 预览"},
+ {id:"browser",name:"🌐 浏览器自动化",kw:"浏览器 测试 冒烟 流程 性能 playwright devtools 用例"},
+ {id:"memory",name:"🗂️ 记忆规范",kw:"记忆 模板 agents bugs changelog tasks 目录 文档"},
+ {id:"status",name:"🔌 工具状态",kw:"工具 状态 mcp 接入 授权 skills 能力"}
+];
+var nav=$("nav");
+nav.innerHTML=SECTIONS.map(function(s,i){
+  return '<button class="navbtn'+(i===0?" on":"")+'" data-sec="'+s.id+'">'+s.name+"</button>";
+}).join("");
+function showSec(id){
+  SECTIONS.forEach(function(s){
+    $("sec-"+s.id).classList.toggle("on",s.id===id);
+  });
+  nav.querySelectorAll(".navbtn").forEach(function(b){
+    b.classList.toggle("on",b.dataset.sec===id);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+nav.addEventListener("click",function(e){
+  var b=e.target.closest(".navbtn");if(!b)return;showSec(b.dataset.sec);
+});
+showSec("think");
+var q=$("q"),hits=$("searchHits");
+q.addEventListener("input",function(){
+  var kw=q.value.trim().toLowerCase();
+  if(!kw){hits.style.display="none";hits.innerHTML="";return;}
+  var found=SECTIONS.filter(function(s){
+    return (s.name+" "+s.kw).toLowerCase().indexOf(kw)>-1;
+  });
+  if(!found.length){
+    hits.innerHTML="<button disabled>没有匹配的模块，换个关键词试试</button>";
+  }else{
+    hits.innerHTML=found.map(function(s){
+      return '<button data-sec="'+s.id+'">'+s.name+" <small>— 点击定位到该模块</small></button>";
+    }).join("");
+  }
+  hits.style.display="block";
+});
+hits.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-sec]");if(!b)return;
+  showSec(b.dataset.sec);hits.style.display="none";q.value="";
+});
+q.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){
+    var first=hits.querySelector("button[data-sec]");
+    if(first){showSec(first.dataset.sec);hits.style.display="none";q.value="";}
+  }
+});
+
+/* ---------- 通用勾选清单 ---------- */
+function renderChecks(ulId,prefix,items,onChange){
+  var ul=$(ulId);
+  ul.innerHTML=items.map(function(it,i){
+    var key=prefix+"-"+i;
+    var checked=store.checks[key]?" checked":"";
+    var title=typeof it==="string"?it:it[0];
+    var desc=(typeof it==="object"&&it[1])?"<small>"+esc(it[1])+"</small>":"";
+    return '<li><label><input type="checkbox" data-key="'+key+'"'+checked+
+      '><span class="'+(checked?"done":"")+'">'+esc(title)+desc+"</span></label></li>";
+  }).join("");
+  ul.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      store.checks[cb.dataset.key]=cb.checked;save();
+      cb.nextElementSibling.classList.toggle("done",cb.checked);
+      if(onChange)onChange();
+    });
+  });
+  if(onChange)onChange();
+}
+function progressOf(prefix,count,barId,textId){
+  var done=0;
+  for(var i=0;i<count;i++){if(store.checks[prefix+"-"+i])done++;}
+  var pct=count?Math.round(done/count*100):0;
+  if(barId)$(barId).style.width=pct+"%";
+  if(textId)$(textId).textContent="已完成 "+done+" / "+count+"（"+pct+"%），进度保存在本机";
+  return done;
+}
+function clearChecks(prefix,count){
+  for(var i=0;i<count;i++)delete store.checks[prefix+"-"+i];
+  save();
+}
+
+/* ---------- 1 深度思考 ---------- */
+var THINK={
+ dev:{label:"开发",steps:[
+  ["复述目标与验收标准","用户真正要的结果、不做什么、怎样算完成"],
+  ["查现状","读最新文件、目录结构、依赖版本、历史错误记录，不凭记忆改"],
+  ["拆任务","拆到每步有文件路径、改动范围、验证方法，先最小可验证步"],
+  ["比较方案","至少两种做法比成本/风险/维护，选最适并说明理由"],
+  ["备份与基线","改前备份或 Git 检查点；确认现有测试/编译基线状态"],
+  ["小步实现","一次只改一个变量，每步可独立验证、独立撤销"],
+  ["运行验证","跑测试/编译/实际打开，读完整输出不只看退出码"],
+  ["回归检查","确认没改坏无关功能，旧数据与旧版本兼容"],
+  ["对照验收","逐项勾选验收标准，未验证项如实标注"],
+  ["汇报","改了什么、验证证据、遗留问题、下一步"]
+ ]},
+ bug:{label:"修Bug",steps:[
+  ["完整读报错","文件、行号、堆栈、错误原文，一字不跳"],
+  ["稳定复现","找到可重复的复现步骤，复现不了先补日志/截图"],
+  ["查最近改动并追数据流","输入→处理→输出，定位哪一环先出错"],
+  ["对比正常写法","找同项目能工作的同类代码，逐项比差异"],
+  ["写下单一假设","一次只验证一个假设，不叠加补丁"],
+  ["先有复现检查再单点修复","测试/脚本/编译能复现问题后，做最小修复"],
+  ["验证无新问题","原问题消失，且相关功能无回归"],
+  ["同类问题全搜","全项目搜相同写法，一并排查"],
+  ["3 次失败质疑架构","连续 3 次修不好，停下来质疑假设/架构本身"],
+  ["记入 BUGS","根因、修复方式、验证结果写入 BUGS.md"]
+ ]},
+ ui:{label:"UI",steps:[
+  ["定定位与主要动作","产品类型、目标用户、页面目的、CTA、信息层级"],
+  ["选主风格与反模式","一种主风格写关键词，并列明本项目不用什么"],
+  ["定配色变量","主色/辅助/背景/文字/边框落成变量，正文对比度 ≥4.5:1"],
+  ["定字体与字号阶梯","12/14/16/20/24/32，行高与字重统一"],
+  ["定布局间距","4/8 倍数间距、栅格、圆角、阴影层级"],
+  ["组件状态齐全","默认/hover/focus/active/disabled/loading/空/错误"],
+  ["响应式检查","320/375/768/1024/1440，触控 ≥44px，不横向滚动"],
+  ["动画规范","150–300ms 可打断，尊重 prefers-reduced-motion"],
+  ["渲染截图检查","实际截图看首屏层级、溢出、对齐，不只看代码"],
+  ["对照设计系统交付","偏离要有理由并回写系统，逐状态验收"]
+ ]},
+ research:{label:"研究",steps:[
+  ["明确问题与决策点","要回答什么、答案会影响哪个决定"],
+  ["定来源优先级","官方文档 > 官方仓库 > 权威二手 > 社区帖子"],
+  ["检索官方文档","用文档查询模块查最新版本，不用过时资料"],
+  ["多源交叉对比","至少两个独立来源，冲突处标注"],
+  ["记录证据","关键结论附来源链接与日期"],
+  ["区分事实与推测","已验证 / 合理推测 / 未知，分开写"],
+  ["汇总结论与待验证项","给出建议、理由、风险和下一步验证方法"]
+ ]}
+};
+var thinkCmd="";
+$("thinkGen").addEventListener("click",function(){
+  var task=$("thinkTask").value.trim()||"（未填写任务）";
+  var type=$("thinkType").value;
+  var cfg=THINK[type];
+  clearChecks("think",10);
+  renderChecks("thinkList","think",cfg.steps,function(){
+    progressOf("think",cfg.steps.length,"thinkProg","thinkProgText");
+  });
+  $("thinkProgWrap").style.display="block";
+  var lines=["请按以下分步清单处理这个"+cfg.label+"任务，每完成一步汇报证据，不要跳步、不要没验证就宣称完成：",
+    "任务："+task,""];
+  cfg.steps.forEach(function(s,i){lines.push((i+1)+". "+s[0]+"——"+s[1]);});
+  lines.push("","要求：一次只改一个变量；改前备份；验证读完整输出；未验证项标注「已实际验证/仅完成代码/尚未实现/需要外部API/需要真机验证/受环境限制无法验证」；最后汇报改了什么、验证证据、遗留问题、下一步。");
+  thinkCmd=lines.join("\n");
+  var out=$("thinkOut");out.textContent=thinkCmd;out.style.display="block";
+  $("thinkCopy").style.display="inline-block";
+  toast("已生成 "+cfg.steps.length+" 步清单");
+});
+$("thinkCopy").addEventListener("click",function(){copyText(thinkCmd,"AI 指令已复制");});
+
+/* ---------- 2 开发规范库 ---------- */
+var SPEC=[
+ {name:"规划（动手前）",items:[
+  "复述目标：真正要的结果、验收标准、不做什么；只问会改变方案的问题",
+  "查现状：读最新文件、目录/架构、依赖版本、BUGS/CHANGELOG/TASKS，不凭记忆改",
+  "拆任务：每步有文件路径、改动范围、验证命令；先最小可验证步",
+  "方案比较：复杂任务至少比两种做法（成本/风险/维护），说明选择理由",
+  "隔离执行：分支/worktree 或带时间戳备份；先确认基线，基线已坏先记录"
+ ]},
+ {name:"TDD（适用时）",items:[
+  "判断适用：有可自动测试的逻辑才 TDD；纯样式/文案用视觉/编译检查替代",
+  "RED：先写会失败的测试，亲眼看到它失败",
+  "GREEN：写最小实现让测试通过，不多写",
+  "REFACTOR：在测试保护下整理结构，行为不变",
+  "测行为不测实现；边界值、空值、异常路径至少各一；无框架项目用可重复检查脚本代替"
+ ]},
+ {name:"系统调试（报错时）",items:[
+  "根因调查：完整读报错、稳定复现、查最近改动、沿数据流追到源头",
+  "模式分析：找能正常工作的同类写法，与出错处逐项对比",
+  "假设验证：单一假设、最小实验；被推翻就换假设，不叠补丁",
+  "修复：先有复现检查，再单点修复，验证原问题消失且无新问题",
+  "连续 3 次失败：停下来质疑架构/假设，说明卡点与选项，不盲试"
+ ]},
+ {name:"代码审查（交付前）",items:[
+  "正确性：逻辑、边界、空数据、重复点击、错误处理、数据一致性",
+  "回归：没改无关功能；旧数据/旧版兼容；删功能换无报错不合格",
+  "安全：密钥不进代码与日志；输入校验；权限最小化；调试端口不公开",
+  "可维护：命名清楚、无重复代码、无用依赖、注释只写为什么",
+  "审查态度：意见先验证再改；不认同要有证据，不盲从不防御"
+ ]},
+ {name:"完成前验证（宣称完成之前）",items:[
+  "跑匹配的验证：测试、编译/构建、lint、实际打开页面截图",
+  "读完整输出（错误数/警告数），不只看退出码或第一行",
+  "对照验收逐项勾选；未验证项标注六类状态（已验证/仅代码/未实现/需API/需真机/受限）",
+  "汇报四要素：改了什么、验证证据、遗留问题、下一步",
+  "版本号只在测试通过后更新；用户设备报告优先于本地检查"
+ ]}
+];
+var specTotal=SPEC.reduce(function(a,g){return a+g.items.length;},0);
+function specProgress(){
+  var done=0;
+  SPEC.forEach(function(g,gi){
+    g.items.forEach(function(_,ii){if(store.checks["spec-"+gi+"-"+ii])done++;});
+  });
+  var pct=Math.round(done/specTotal*100);
+  $("specProg").style.width=pct+"%";
+  $("specProgText").textContent="已完成 "+done+" / "+specTotal+"（"+pct+"%），进度保存在本机";
+}
+$("specGroups").innerHTML=SPEC.map(function(g,gi){
+  return '<details'+(gi===0?" open":"")+'><summary>'+esc(g.name)+
+    '（'+g.items.length+' 条）</summary><ul class="checks" id="specList'+gi+'"></ul></details>';
+}).join("");
+SPEC.forEach(function(g,gi){
+  var ul=$("specList"+gi);
+  ul.innerHTML=g.items.map(function(it,ii){
+    var key="spec-"+gi+"-"+ii;
+    var checked=store.checks[key]?" checked":"";
+    return '<li><label><input type="checkbox" data-key="'+key+'"'+checked+
+      '><span class="'+(checked?"done":"")+'">'+esc(it)+"</span></label></li>";
+  }).join("");
+  ul.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      store.checks[cb.dataset.key]=cb.checked;save();
+      cb.nextElementSibling.classList.toggle("done",cb.checked);
+      specProgress();
+    });
+  });
+});
+specProgress();
+$("specReset").addEventListener("click",function(){
+  SPEC.forEach(function(g,gi){
+    g.items.forEach(function(_,ii){delete store.checks["spec-"+gi+"-"+ii];});
+  });
+  save();
+  document.querySelectorAll("#specGroups input[type=checkbox]").forEach(function(cb){
+    cb.checked=false;cb.nextElementSibling.classList.remove("done");
+  });
+  specProgress();toast("规范勾选已清空");
+});
+
+/* ---------- 3 UI 设计 ---------- */
+var PALETTES=[
+ {name:"校园蓝白",c:{主色:"#1677FF",深色:"#0958D9",辅助色:"#69B1FF",背景:"#F5F8FF",卡片:"#FFFFFF",文字:"#16233A",次要文字:"#5B6B82",边框:"#DBE7F7"}},
+ {name:"科技深蓝",c:{主色:"#2563EB",深色:"#1E3A8A",辅助色:"#38BDF8",背景:"#0B1220",卡片:"#131E33",文字:"#E6EDF7",次要文字:"#93A4BC",边框:"#24365A"}},
+ {name:"温暖橙",c:{主色:"#F97316",深色:"#C2410C",辅助色:"#FBBF24",背景:"#FFF8F0",卡片:"#FFFFFF",文字:"#3A2415",次要文字:"#8A6A52",边框:"#F3DFC8"}},
+ {name:"极简黑白",c:{主色:"#111827",深色:"#000000",辅助色:"#6B7280",背景:"#FAFAFA",卡片:"#FFFFFF",文字:"#111827",次要文字:"#6B7280",边框:"#E5E7EB"}},
+ {name:"清新绿",c:{主色:"#16A34A",深色:"#15803D",辅助色:"#4ADE80",背景:"#F2FBF4",卡片:"#FFFFFF",文字:"#14301E",次要文字:"#55705F",边框:"#CFEBD6"}},
+ {name:"梦幻紫",c:{主色:"#8B5CF6",深色:"#6D28D9",辅助色:"#F0ABFC",背景:"#FAF5FF",卡片:"#FFFFFF",文字:"#2B1B45",次要文字:"#7A6A96",边框:"#E6DBFA"}}
+];
+var curPalette=0;
+function renderPalette(){
+  var p=PALETTES[curPalette],c=p.c;
+  $("styleBtns").innerHTML=PALETTES.map(function(x,i){
+    var dots=[x.c["主色"],x.c["辅助色"],x.c["背景"],x.c["文字"]].map(function(h){
+      return '<i style="background:'+h+'"></i>';
+    }).join("");
+    return '<button class="stylebtn'+(i===curPalette?" on":"")+'" data-i="'+i+'">'+esc(x.name)+
+      '<span class="dots">'+dots+"</span></button>";
+  }).join("");
+  $("styleBtns").querySelectorAll(".stylebtn").forEach(function(b){
+    b.addEventListener("click",function(){curPalette=+b.dataset.i;renderPalette();});
+  });
+  $("swatches").innerHTML=Object.keys(c).map(function(k){
+    return '<button class="sw" data-hex="'+c[k]+'"><i style="background:'+c[k]+
+      '"></i><span><b>'+esc(k)+"</b>"+c[k]+" · 点击复制</span></button>";
+  }).join("");
+  $("swatches").querySelectorAll(".sw").forEach(function(b){
+    b.addEventListener("click",function(){copyText(b.dataset.hex,"已复制 "+b.dataset.hex);});
+  });
+  $("preview").style.background=c["背景"];
+  $("preview").innerHTML=
+    '<div style="color:'+c["文字"]+';font-size:20px;font-weight:700">'+esc(p.name)+'风格预览</div>'+
+    '<div style="color:'+c["次要文字"]+';font-size:14px;margin-top:4px">主色 '+c["主色"]+'，正文与背景对比度请保持 ≥4.5:1。</div>'+
+    '<div class="pv-card" style="background:'+c["卡片"]+';border:1px solid '+c["边框"]+'">'+
+      '<div style="color:'+c["文字"]+';font-weight:700">卡片标题</div>'+
+      '<div style="color:'+c["次要文字"]+';font-size:14px;margin:6px 0 14px">卡片说明文字，次要信息用次要文字色。</div>'+
+      '<button class="pv-btn" style="background:'+c["主色"]+';color:#fff">主要按钮</button> '+
+      '<button class="pv-btn2" style="border:1px solid '+c["主色"]+';color:'+c["主色"]+'">次要按钮</button>'+
+      '<input class="pv-input" placeholder="输入框占位文字" style="background:'+c["卡片"]+';border:1px solid '+c["边框"]+';color:'+c["文字"]+'">'+
+    "</div>";
+}
+renderPalette();
+$("copyVars").addEventListener("click",function(){
+  var c=PALETTES[curPalette].c;
+  var map={主色:"--primary",深色:"--primary-deep",辅助色:"--accent",背景:"--bg",卡片:"--card",文字:"--ink",次要文字:"--muted",边框:"--border"};
+  var lines=[":root{/* "+PALETTES[curPalette].name+" */"];
+  Object.keys(c).forEach(function(k){lines.push("  "+map[k]+": "+c[k]+";");});
+  lines.push("}");
+  copyText(lines.join("\n"),"CSS 变量已复制");
+});
+
+/* ---------- 4 文档查询 ---------- */
+var docText="";
+$("docGen").addEventListener("click",function(){
+  var svc=$("docSvc").value;
+  var lib=$("docLib").value.trim()||"（库名）";
+  var topic=$("docTopic").value.trim()||"（主题）";
+  var lines=[];
+  if(svc==="context7"){
+    lines=[
+     "【Context7 文档查询】",
+     "1. 先 resolve-library-id：库名填「"+lib+"」，从返回结果选官方/最匹配的库 ID，不要猜 ID。",
+     "2. 再 query-docs：libraryId 用上一步结果，query 写具体问题：「"+topic+"」。",
+     "3. 读返回的文档片段与代码示例，确认 API 签名和版本，优先最新版写法。",
+     "4. 把查到的关键 API 记进任务清单，写代码时对照使用，不凭记忆写。",
+     "5. 若结果与预期不符，换更具体的 query 重查一次，并标注查到的版本。"
+    ];
+  }else if(svc==="mslearn"){
+    lines=[
+     "【Microsoft Learn 文档查询】",
+     "1. 用 microsoft_docs_search 搜：「"+lib+" "+topic+"」，先看返回的标题与摘要选最相关页。",
+     "2. 需要完整内容时用 microsoft_docs_fetch 打开对应页面读全文。",
+     "3. 找代码示例用 microsoft_code_sample_search，关键词同样填「"+lib+" "+topic+"」。",
+     "4. 核对适用版本（如 .NET 版本 / Windows 版本），与项目实际版本对齐。",
+     "5. 记录文档链接与关键结论，写代码时对照，不凭记忆写。"
+    ];
+  }else{
+    lines=[
+     "【DeepWiki 仓库问答】",
+     "1. 确认仓库全名（owner/repo）：「"+lib+"」，拼写以 GitHub 仓库页为准。",
+     "2. 先 read_wiki_structure 看仓库文档结构，了解模块划分。",
+     "3. 再 ask_question 提问：「"+topic+"」，问题要具体到功能/文件/流程。",
+     "4. 回答中提到的文件路径要回仓库核对，不直接当事实引用。",
+     "5. 把确认过的路径与结论记进项目文档（AGENTS/TASKS）。"
+    ];
+  }
+  docText=lines.join("\n");
+  var out=$("docOut");out.textContent=docText;out.style.display="block";
+  $("docCopy").style.display="inline-block";
+});
+$("docCopy").addEventListener("click",function(){copyText(docText,"查询步骤已复制");});
+
+/* ---------- 5 微信小程序 ---------- */
+var MINI=[
+ ["读项目规范","先读 AGENTS.md 与历史 BUGS/TASKS，确认红线与未完成项"],
+ ["查现状并备份","确认最新代码状态，改前备份，保留已有功能与数据"],
+ ["确认编译基线","开发者工具先编译一次，记录现有错误/警告数"],
+ ["改 WXML 结构","标签配对、wx:key 唯一、内联样式分号结尾"],
+ ["改 WXSS 样式","颜色落变量、底栏贴底常显、不横向滚动"],
+ ["改 JSON 配置","页面注册、usingComponents 路径、tabBar 配置核对"],
+ ["改 JS 逻辑","数据流单向清晰，setData 只传变化字段，防重复点击"],
+ ["重新编译读控制台","错误数/警告数与基线对比，新错误先修"],
+ ["模拟器截图检查","首屏层级、底栏切换、空/加载/错误状态"],
+ ["多宽度检查","320–430px 逐档看文字溢出与触控面积 ≥44px"],
+ ["模块回归","核心流程逐个点一遍，不删功能换无报错"],
+ ["真机预览与汇报","预览二维码真机验证；标注已验证/待真机项后汇报"]
+];
+function miniProgress(){progressOf("mini",MINI.length,"miniProg","miniProgText");}
+renderChecks("miniList","mini",MINI,miniProgress);
+$("miniReset").addEventListener("click",function(){
+  clearChecks("mini",MINI.length);
+  renderChecks("miniList","mini",MINI,miniProgress);
+  toast("小程序勾选已清空");
+});
+
+/* ---------- 6 浏览器自动化 ---------- */
+var PERF=[
+ "首屏内容在可接受时间内出现（记录实测秒数，不估）",
+ "控制台无报错、无关键警告",
+ "图片有尺寸约束，未加载原图大图撑布局",
+ "静态资源已压缩，单文件不过大",
+ "请求数量与失败请求逐个核对",
+ "无明显布局偏移（CLS），骨架/占位尺寸稳定",
+ "长任务不阻塞交互，点击有即时反馈",
+ "移动端视口（375px）与桌面端都实际打开检查"
+];
+function perfProgress(){progressOf("perf",PERF.length,"perfProg","perfProgText");}
+renderChecks("perfList","perf",PERF,perfProgress);
+var testText="";
+$("testGen").addEventListener("click",function(){
+  var type=$("testType").value;
+  var target=$("testTarget").value.trim()||"（页面）";
+  var focus=$("testFocus").value.trim();
+  var lines=[];
+  if(type==="smoke"){
+    lines=["【冒烟测试】"+target,
+     "1. 打开页面：无白屏、无控制台报错，标题正确。",
+     "2. 首屏核心元素可见：标题、主要按钮、导航。",
+     "3. 导航逐个点击：能切换、无死链、返回正常。",
+     "4. 刷新页面：状态不丢失、无重复请求报错。",
+     "5. 移动端 375px 打开：不横向滚动、按钮可点（≥44px）。"];
+  }else if(type==="flow"){
+    lines=["【流程测试】"+target,
+     "1. 从入口开始走完核心路径：进入 → 操作 → 提交 → 结果页。",
+     "2. 每步断言：页面变化、提示文案、数据落库/回显正确。",
+     "3. 异常路径：空输入、超长文本、重复点击、断网重试。",
+     "4. 中途返回/刷新：已填内容保留或有明确提示。",
+     "5. 完成后核对列表/详情数据一致，无脏数据残留。"];
+  }else{
+    lines=["【性能测试】"+target,
+     "1. 冷启动打开：记录首屏可见时间与完全加载时间。",
+     "2. 资源清单：最大文件、请求总数、失败请求。",
+     "3. 图片检查：尺寸与显示尺寸匹配，无原图直出。",
+     "4. 交互响应：点击到反馈的延迟，滚动是否掉帧。",
+     "5. 布局偏移：加载过程中内容跳动次数与幅度。",
+     "6. 弱网模拟：限速下首屏是否可用、是否有加载态。"];
+  }
+  if(focus)lines.push("重点关注："+focus+"（逐项单独验证并记录结果）");
+  lines.push("记录方式：每条写通过/失败+证据（截图或控制台输出），失败项记入 BUGS。");
+  testText=lines.join("\n");
+  var out=$("testOut");out.textContent=testText;out.style.display="block";
+  $("testCopy").style.display="inline-block";
+});
+$("testCopy").addEventListener("click",function(){copyText(testText,"测试用例已复制");});
+
+/* ---------- 7 记忆规范 ---------- */
+var tplAll="";
+$("tplGen").addEventListener("click",function(){
+  var name=$("projName").value.trim()||"未命名项目";
+  var today=new Date().toISOString().slice(0,10);
+  var tpls=[
+   {file:"AGENTS.md",body:[
+     "# "+name+" · 项目规则",
+     "",
+     "## 技术栈","- （填写：框架/语言/版本）",
+     "",
+     "## 红线","- 保留已有功能与数据，不用旧版覆盖新版",
+     "- 发布/删除/付款/权限变更先确认",
+     "- 密钥不进代码、日志与聊天",
+     "",
+     "## 工作流","- 开工先读本文件与 BUGS/TASKS",
+     "- 改前备份，小步改动，每步验证",
+     "- 完成前对照验收逐项勾选，未验证项如实标注",
+     "",
+     "## 验证方式","- （填写：编译/测试/截图命令与通过标准）"
+   ].join("\n")},
+   {file:"BUGS.md",body:[
+     "# "+name+" · Bug 记录",
+     "",
+     "| 日期 | 现象 | 根因 | 修复 | 状态 |",
+     "|---|---|---|---|---|",
+     "| "+today+" | （示例行，替换为真实记录） | | | 待修复 |",
+     "",
+     "## 记录规则","- 复现步骤写清；修好后写验证证据",
+     "- 同类问题全项目搜一遍再关闭"
+   ].join("\n")},
+   {file:"CHANGELOG.md",body:[
+     "# "+name+" · 变更记录",
+     "",
+     "## v0.1.0 · "+today,
+     "- 初始版本（测试通过后再升版本号）",
+     "",
+     "## 记录规则","- 每版写：新增/修复/变更/已知问题",
+     "- 未验证项标注：已实际验证/仅完成代码/尚未实现/需要真机验证"
+   ].join("\n")},
+   {file:"TASKS.md",body:[
+     "# "+name+" · 任务清单",
+     "",
+     "## 进行中","- [ ] （当前任务，写清验收标准）",
+     "",
+     "## 待办","- [ ] ",
+     "",
+     "## 阻塞","- （卡点、需要谁确认什么）",
+     "",
+     "## 已完成","- [x] "+today+" 建立项目维护文档"
+   ].join("\n")}
+  ];
+  tplAll=tpls.map(function(t){return "===== "+t.file+" =====\n"+t.body;}).join("\n\n");
+  $("tplArea").innerHTML=tpls.map(function(t,i){
+    return '<div style="margin-top:16px"><div class="btnrow" style="justify-content:space-between">'+
+      "<b>"+t.file+'</b><button class="btn ghost sm" data-tpl="'+i+'">复制 '+t.file+"</button></div>"+
+      '<div class="out" style="display:block">'+esc(t.body)+"</div></div>";
+  }).join("");
+  $("tplArea").querySelectorAll("button[data-tpl]").forEach(function(b){
+    b.addEventListener("click",function(){
+      copyText(tpls[+b.dataset.tpl].body,tpls[+b.dataset.tpl].file+" 已复制");
+    });
+  });
+  $("tplCopyAll").style.display="inline-block";
+  toast("四份模板已生成");
+});
+$("tplCopyAll").addEventListener("click",function(){copyText(tplAll,"四份模板已全部复制");});
 </script>
 </body>
 </html>
